@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { newState, addDev, connect, send, BCAST, reaches, allConnected, tick, swapKind, disconnect } from '../src/engine/net';
+import { newState, addDev, connect, send, BCAST, reaches, allConnected, hasLoop, tick, swapKind, disconnect } from '../src/engine/net';
 
 function office(kind: 'hub' | 'switch' = 'switch') {
   const s = newState();
@@ -85,5 +85,18 @@ describe('hub', () => {
     swapKind(s, sw.id, 'switch');
     send(s, a.id, b.mac); send(s, b.id, a.mac);
     expect(send(s, a.id, b.mac).heard).toEqual([]);
+  });
+});
+
+describe('bucles', () => {
+  it('detecta el bucle físico y la tormenta', () => {
+    const s = newState();
+    addDev(s, 'switch', 'S1', 0, 0, 's1'); addDev(s, 'switch', 'S2', 0, 0, 's2');
+    addDev(s, 'pc', 'A', 0, 0, 'a');
+    connect(s, 'a', 's1'); connect(s, 's1', 's2');
+    expect(hasLoop(s)).toBe(false);
+    s.links.push({ id: 'x', a: { dev: 's1', port: 7 }, b: { dev: 's2', port: 7 } });
+    expect(hasLoop(s)).toBe(true);
+    expect(send(s, 'a', 'FF:FF:FF:FF:FF:FF').loop).toBe(true);
   });
 });
