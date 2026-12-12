@@ -1,0 +1,15 @@
+---
+import type { ModuleMeta } from '../data/curriculum';
+import { MODES, levelOf } from '../data/curriculum';
+interface Props { m: ModuleMeta; mode: string }
+const { m, mode } = Astro.props;
+---
+<div class={`mbar lv-${m.level}`}>
+  <div class="wrap row">
+    <a class="back" href={`/m/${m.id}/`} aria-label="Ficha del módulo">←</a>
+    <div class="t"><b>{m.title}</b><small>Módulo {m.n}, nivel {levelOf(m.level).name.toLowerCase()}</small></div>
+    <nav aria-label="Modos del módulo">
+      {MODES.map((x) => <a href={`/m/${m.id}/${x.id}/`} class={x.id === mode ? 'on' : ''} data-mode={x.id}>{x.name}</a>)}
+    </nav>
+  </div>
+</div>
