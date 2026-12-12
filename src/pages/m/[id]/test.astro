@@ -23,3 +23,8 @@ const quiz = CONTENT[m.id].quiz;
   </div>
   <Gate client:load id={m.id} />
 </Base>
+<style>
+  .box { margin-top: 24px; padding: clamp(24px, 4vw, 48px); }
+  h1 { font-size: clamp(30px, 4vw, 42px); margin: 8px 0 8px; }
+  .lead { font-size: 18px; color: var(--ink-2); max-width: 44em; margin-bottom: 24px; }
+</style>
