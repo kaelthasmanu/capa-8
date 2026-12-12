@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import Certificate from '../../components/Certificate.svelte';
+import { LEVELS, type Level } from '../../data/curriculum';
+export function getStaticPaths() {
+  return LEVELS.map((l) => ({ params: { nivel: l.id }, props: { l } }));
+}
+const { l } = Astro.props as { l: Level };
+---
+<Base title={`Certificado · ${l.name}`} bare>
+  <div class="wrap page"><Certificate client:load level={l.id} /></div>
+</Base>
