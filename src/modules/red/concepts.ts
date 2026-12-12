@@ -1,6 +1,6 @@
 // Módulo 1 · ¿Qué es una red? — fichas de concepto con diagramas.
 import type { ConceptSet } from '../types';
-import { G, glyph, INK, MUTE, FONT, ACC, LAYER, SHEET, LINE } from '../../kit/diagram';
+import { G, glyph, INK, MUTE, FONT, ACC, ACC_S, LAYER, SHEET, LINE } from '../../kit/diagram';
 
 const ORA = '#e08a12';
 const cable = (pts: [number, number][], o: { d?: boolean | string; c?: string } = {}) => G.w(pts, o.c || ORA, { sw: 3.5, d: o.d });
@@ -52,6 +52,14 @@ const DG: Record<string, () => string> = {
       G.t(x + 59, 136, what, { s: 11.5, c: MUTE, lh: 1.35 });
     return G.svg(224, 'Los aparatos de una red', card(4, 'hub', 'Hub', 'capa 1', LAYER[1], ['repite la señal', 'a todos', '(ya no se usa)']) + card(130, 'sw', 'Switch', 'capa 2', LAYER[2], ['une equipos', 'de la misma red', 'usando la MAC']) + card(256, 'router', 'Router', 'capa 3', LAYER[3], ['une redes', 'distintas', 'usando la IP']) + card(382, 'fw', 'Firewall', 'capa 3-7', LAYER[8], ['decide qué', 'tráfico pasa', 'y cuál no']) + card(508, 'cloud', 'Punto de acceso', 'capa 2', LAYER[2], ['une equipos', 'por radio', '(Wi-Fi)']));
   },
+  cliente: () =>
+    G.svg(250, 'Cliente-servidor y entre iguales',
+      G.title(160, 26, 'CLIENTE · SERVIDOR') + G.dev(160, 120, 'server', 'Servidor', 'la web, el correo') +
+      [[50, 220], [160, 220], [270, 220]].map(([x, y], i) => G.mini(x, y, ACC, 'cliente ' + (i + 1), true) + G.w([[x, y - 14], [160, 148]], ACC_S, { sw: 2, m: ACC })).join('') +
+      G.t(160, 60, 'uno ofrece, muchos piden', { s: 12, c: MUTE }) +
+      `<path d="M320 20v210" stroke="${LINE}" stroke-dasharray="4 5"/>` +
+      G.title(480, 26, 'ENTRE IGUALES (P2P)') + G.t(480, 60, 'todos piden y ofrecen', { s: 12, c: MUTE }) +
+      (() => { const ps: [number, number][] = [[400, 120], [560, 120], [420, 210], [540, 210]]; let s = ''; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) s += G.w([ps[i], ps[j]], ACC_S, { sw: 2 }); return s + ps.map(([x, y], i) => G.mini(x, y, LAYER[3], 'PC ' + (i + 1), y > 150)).join(''); })()),
   campus: () => {
     const ed = (x: number, y: number, n: string) => `<rect x="${x - 34}" y="${y - 22}" width="68" height="44" rx="6" fill="${SHEET}" stroke="${LINE}"/><rect x="${x - 16}" y="${y - 4}" width="32" height="9" rx="2" fill="#262c38"/>` + G.t(x, y - 9, n, { f: FONT.m, s: 10, c: INK, w: 600 });
     const fib = (a: [number, number], b: [number, number]) => G.w([a, b], '#d6336c', { sw: 2.5 });
@@ -128,6 +136,16 @@ export const CONCEPTS: ConceptSet = {
       k: ['Acceso → núcleo → borde.', 'Fibra entre edificios, cobre dentro.', 'Todo sale a Internet por el firewall.'],
       net: 'Es justo el modelo de la UMCC: switches en cada edificio (E1, E4, E18, E25…), la fibra hasta el núcleo y OPNsense como frontera. En el proyecto final del curso diseñarás uno completo.',
       rel: ['tipos', 'dispositivos', 'nodos'], les: 3, dg: DG.campus,
+    },
+    {
+      id: 'cliente', sec: 2, t: 'Cliente-servidor y entre iguales', s: 'Casi todo en la red funciona así: alguien ofrece un servicio y otros lo piden.',
+      cap: 'Izquierda: un servidor atiende a muchos clientes. Derecha: todos piden y ofrecen a la vez.',
+      b: `<p>En el modelo <b>cliente-servidor</b>, un equipo (el <b>servidor</b>) ofrece un servicio y espera peticiones; los <b>clientes</b> se conectan a él cuando lo necesitan. Así funcionan la web, el correo, el EVA, la impresión en red o los ficheros compartidos.</p>
+      <p>En el modelo <b>entre iguales</b> (P2P, <i>peer to peer</i>) no hay un centro: cada equipo es cliente y servidor a la vez. Lo usan algunas aplicaciones de compartir archivos o de videollamada.</p>
+      <p>Que un equipo sea «servidor» no depende del aparato sino del papel: tu PC es servidor si comparte una carpeta.</p>`,
+      k: ['Servidor: ofrece y espera.', 'Cliente: pide cuando lo necesita.', 'P2P: todos hacen las dos cosas.'],
+      net: 'pve50 es un servidor Proxmox: dentro tiene máquinas virtuales que dan servicios (web, bases de datos) a los clientes de toda la universidad.',
+      rel: ['protocolo', 'red'], dg: DG.cliente,
     },
   ],
 };
