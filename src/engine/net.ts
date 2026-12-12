@@ -240,3 +240,17 @@ export function send(s: NetState, srcId: string, dst: string, commit = true): Tr
   }
   return tr;
 }
+
+/** ¿Llega una trama de `a` a `b`? (sin tocar el estado) */
+export function reaches(s: NetState, a: string, b: string) {
+  const db = dev(s, b);
+  if (!db) return false;
+  const tr = send(s, a, db.mac, false);
+  return tr.got.includes(b);
+}
+/** Todos los equipos finales se ven entre sí. */
+export function allConnected(s: NetState) {
+  const ends = s.devs.filter((d) => isEnd(d.kind));
+  for (const a of ends) for (const b of ends) if (a !== b && !reaches(s, a.id, b.id)) return false;
+  return true;
+}
