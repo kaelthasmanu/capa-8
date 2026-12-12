@@ -142,3 +142,31 @@ button { font: inherit; color: inherit; }
   border-left: 1px dashed var(--shade-soft);
   border-right: 1px dashed var(--shade-soft);
 }
+
+/* botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: var(--sheet);
+  color: var(--ink);
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+  box-shadow: 0 2px 0 var(--ink);
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 3px 0 var(--ink); }
+.btn:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--ink); }
+.btn.pri { background: var(--ink); color: var(--paper); }
+.btn.acc { background: var(--acc); border-color: var(--acc-d); color: var(--on-color); box-shadow: 0 2px 0 var(--acc-d); }
+.btn.sm { padding: 8px 12px; font-size: 14px; }
+.btn.ghost { border-color: transparent; box-shadow: none; background: transparent; }
+.btn.ghost:hover { background: var(--paper-2); }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; }
