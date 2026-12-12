@@ -1,6 +1,6 @@
 // Módulo 1 · ¿Qué es una red? — fichas de concepto con diagramas.
 import type { ConceptSet } from '../types';
-import { G, INK, MUTE, LAYER } from '../../kit/diagram';
+import { G, INK, MUTE, FONT, ACC, LAYER } from '../../kit/diagram';
 
 const ORA = '#e08a12';
 const cable = (pts: [number, number][], o: { d?: boolean | string; c?: string } = {}) => G.w(pts, o.c || ORA, { sw: 3.5, d: o.d });
@@ -13,6 +13,15 @@ const DG: Record<string, () => string> = {
       G.env(320, 130, INK, 'hola') + G.w([[268, 108], [372, 108]], MUTE, { sw: 1.5, m: true }) +
       G.hand(320, 205, '¡esto ya es una red!', LAYER[8]) +
       G.t(120, 186, 'envía', { s: 12.5, c: MUTE }) + G.t(520, 186, 'recibe', { s: 12.5, c: MUTE })),
+  nodos: () =>
+    G.svg(290, 'Nodos, enlaces y medios',
+      G.title(20, 26, 'NODOS', INK, 'start') + G.t(20, 44, 'los equipos', { s: 12, c: MUTE, a: 'start' }) +
+      G.dev(110, 95, 'pc', 'PC', 'nodo final') + G.dev(110, 160, 'server', 'Servidor', 'nodo final') + G.dev(110, 225, 'sw', 'Switch', 'nodo intermedio') +
+      G.title(300, 26, 'ENLACES Y MEDIOS', INK, 'start') + G.t(300, 44, 'lo que los une', { s: 12, c: MUTE, a: 'start' }) +
+      cable([[300, 95], [450, 95]]) + G.t(470, 92, 'cobre', { a: 'start', f: FONT.d, s: 14, w: 700, c: INK }) + G.t(470, 108, 'cable UTP, señal eléctrica', { a: 'start', s: 11.5, c: MUTE }) +
+      G.w([[300, 160], [450, 160]], '#d6336c', { sw: 2.5 }) + G.w([[300, 160], [450, 160]], '#ffd6e4', { sw: 1, d: '3 4' }) + G.t(470, 157, 'fibra óptica', { a: 'start', f: FONT.d, s: 14, w: 700, c: INK }) + G.t(470, 173, 'pulsos de luz, largas distancias', { a: 'start', s: 11.5, c: MUTE }) +
+      [0, 1, 2].map((i) => `<path d="M${330 + i * 22} 212a${14 + i * 8} ${14 + i * 8} 0 0 1 0 28" fill="none" stroke="${ACC}" stroke-width="2.2" stroke-linecap="round" opacity="${1 - i * 0.25}"/>`).join('') +
+      `<circle cx="318" cy="226" r="5" fill="${ACC}"/>` + G.t(470, 223, 'radio (Wi-Fi)', { a: 'start', f: FONT.d, s: 14, w: 700, c: INK }) + G.t(470, 239, 'ondas por el aire', { a: 'start', s: 11.5, c: MUTE })),
 };
 
 
@@ -28,6 +37,17 @@ export const CONCEPTS: ConceptSet = {
       k: ['Red = equipos + medio + reglas comunes.', 'Sirve para compartir datos y recursos.', 'Internet es una red de redes.'],
       net: 'En la universidad, cada aula, laboratorio y oficina está conectada a la red del campus. Cuando abres el EVA o imprimes en el departamento, estás usando esa red.',
       rel: ['nodos', 'tipos', 'protocolo'], les: 0, dg: DG.red,
+    },
+    {
+      id: 'nodos', sec: 0, t: 'Nodos, enlaces y medios', s: 'Los equipos son los nodos; lo que los une son los enlaces, y cada enlace usa un medio físico.',
+      cap: 'Nodos finales (PC, servidor) e intermedios (switch), unidos por cobre, fibra o radio.',
+      b: `<p>En una red se habla de <b>nodos</b> y <b>enlaces</b>. Un nodo es cualquier equipo conectado. Los <b>nodos finales</b> son los que usan las personas o los servicios (un PC, un móvil, un servidor, una impresora). Los <b>nodos intermedios</b> están para mover el tráfico de otros: switches, routers, puntos de acceso.</p>
+      <p>Un <b>enlace</b> es la conexión entre dos nodos, y viaja por un <b>medio</b>:</p>
+      <ul><li><b>Cobre</b>: el cable de red de toda la vida (UTP, con conector RJ45). Barato, hasta unos 100 m.</li><li><b>Fibra óptica</b>: pulsos de luz por un hilo de vidrio. Kilómetros de distancia y sin interferencias. Se usa entre edificios.</li><li><b>Radio</b>: el Wi-Fi. Cómodo, pero compartido y más sensible a interferencias.</li></ul>`,
+      k: ['Nodo = equipo; enlace = conexión entre dos nodos.', 'Nodos finales usan la red; los intermedios la mueven.', 'Medios: cobre, fibra y radio.'],
+      net: 'Entre los edificios del campus hay <b>fibra</b>; dentro de cada edificio, <b>cobre</b> hasta las mesas y <b>Wi-Fi</b> en pasillos y aulas.',
+      err: 'Pensar que el Wi-Fi es «otra red». Es solo otro medio: el punto de acceso conecta a los equipos inalámbricos con la misma red cableada.',
+      rel: ['red', 'dispositivos', 'campus'], les: 0, dg: DG.nodos,
     },
   ],
 };
