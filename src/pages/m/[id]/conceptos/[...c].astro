@@ -1,0 +1,94 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import ModuleBar from '../../../../components/ModuleBar.astro';
+import ConceptNav from '../../../../components/ConceptNav.svelte';
+import Gate from '../../../../components/Gate.svelte';
+import { MODULES, type ModuleMeta } from '../../../../data/curriculum';
+import { CONTENT } from '../../../../modules/registry';
+import type { Concept } from '../../../../modules/types';
+
+export function getStaticPaths() {
+  return MODULES.filter((m) => m.ready).flatMap((m) => {
+    const items = CONTENT[m.id].concepts.items;
+    return [undefined, ...items.map((c) => c.id)].map((c) => ({ params: { id: m.id, c }, props: { m, cid: c ?? items[0].id } }));
+  });
+}
+const { m, cid } = Astro.props as { m: ModuleMeta; cid: string };
+const set = CONTENT[m.id].concepts;
+const items = set.items;
+const i = items.findIndex((x) => x.id === cid);
+const c: Concept = items[i];
+const strip = (h: string) => h.replace(/<[^>]+>/g, ' ');
+const navItems = items.map((x) => ({ id: x.id, t: x.t, sec: x.sec, text: strip(x.s + ' ' + x.b) }));
+const lessons = CONTENT[m.id].lessons;
+const prev = items[i - 1],
+  next = items[i + 1];
+const rel = (c.rel || []).map((r) => items.find((x) => x.id === r)).filter(Boolean) as Concept[];
+const I = {
+  key: '<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>',
+  net: '<svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="9" rx="2"/><path d="M6 12h2M10 12h2M14 12h2"/></svg>',
+  err: '<svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>',
+};
+---
+<Base title={`${c.t} · ${m.title}`} desc={c.s}>
+  <ModuleBar m={m} mode="conceptos" />
+  <div class="wrap cx">
+    <aside class="nav sheet">
+      <ConceptNav client:load mod={m.id} sections={set.sections} items={navItems} current={cid} />
+    </aside>
+    <article class="cxa sheet">
+      <h1>{c.t}</h1>
+      <p class="pos">Ficha {i + 1} de {items.length}, en «{set.sections[c.sec]}»</p>
+      <p class="lead">{c.s}</p>
+      <figure class="dgf">
+        <Fragment set:html={c.dg()} />
+        <figcaption>{c.cap}</figcaption>
+      </figure>
+      <div class="prose body" set:html={c.b} />
+      {c.k && (
+        <aside class="call key">
+          <h4><Fragment set:html={I.key} />Para recordar</h4>
+          <ul>{c.k.map((x) => <li set:html={x} />)}</ul>
+        </aside>
+      )}
+      {c.net && (
+        <aside class="call net">
+          <h4><Fragment set:html={I.net} />En tu red</h4>
+          <p set:html={c.net} />
+        </aside>
+      )}
+      {c.err && (
+        <aside class="call oops">
+          <h4><Fragment set:html={I.err} />Error típico</h4>
+          <p set:html={c.err} />
+        </aside>
+      )}
+      {c.les != null && lessons[c.les] && (
+        <div class="pr">
+          <div><small>Practícalo en el laboratorio</small><b>Lección {c.les + 1} · {lessons[c.les].title}</b></div>
+          <a class="btn acc" href={`/m/${m.id}/aprender/?n=${c.les + 1}`}>Ir a la lección</a>
+        </div>
+      )}
+      {rel.length > 0 && (
+        <div class="rel"><small>Relacionado</small>{rel.map((r) => <a class="chip" href={`/m/${m.id}/conceptos/${r.id}/`}>{r.t}</a>)}</div>
+      )}
+      <nav class="pn" data-pn>
+        {prev ? <a href={`/m/${m.id}/conceptos/${prev.id}/`} data-prev><small>Anterior</small><b>{prev.t}</b></a> : <span />}
+        {next ? (
+          <a class="nx" href={`/m/${m.id}/conceptos/${next.id}/`} data-next><small>Siguiente</small><b>{next.t}</b></a>
+        ) : (
+          <a class="nx" href={`/m/${m.id}/aprender/`}><small>Has leído todo</small><b>Pasa al laboratorio</b></a>
+        )}
+      </nav>
+    </article>
+  </div>
+  <Gate client:load id={m.id} />
+</Base>
+
+<script is:inline>
+  document.addEventListener('keydown', (e) => {
+    if (e.target instanceof HTMLElement && e.target.closest('input,textarea,select')) return;
+    const a = e.key === 'ArrowRight' ? document.querySelector('[data-next]') : e.key === 'ArrowLeft' ? document.querySelector('[data-prev]') : null;
+    if (a) location.href = a.getAttribute('href');
+  });
+</script>
