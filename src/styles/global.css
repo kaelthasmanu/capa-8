@@ -80,4 +80,9 @@
   --cable-2: #c9bfa9;
   --cable-warm: #c8a24a;
   --signal: #e08a12;
+  --shade-soft: rgba(29, 35, 48, 0.08);
+  --shade: rgba(29, 35, 48, 0.2);
+  --paper-glass: rgba(246, 241, 230, 0.92);
+  --scrim: rgba(29, 35, 48, 0.45);
+  --hl-soft: rgba(242, 165, 65, 0.25);
 }
