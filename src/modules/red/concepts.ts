@@ -1,6 +1,6 @@
 // Módulo 1 · ¿Qué es una red? — fichas de concepto con diagramas.
 import type { ConceptSet } from '../types';
-import { G, INK, MUTE, FONT, ACC, LAYER, SHEET } from '../../kit/diagram';
+import { G, glyph, INK, MUTE, FONT, ACC, LAYER, SHEET, LINE } from '../../kit/diagram';
 
 const ORA = '#e08a12';
 const cable = (pts: [number, number][], o: { d?: boolean | string; c?: string } = {}) => G.w(pts, o.c || ORA, { sw: 3.5, d: o.d });
@@ -44,6 +44,13 @@ const DG: Record<string, () => string> = {
     const mesh = (() => { const ps: [number, number][] = [[520, 70], [590, 70], [600, 140], [510, 150], [555, 105]]; let s = ''; for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) s += l(ps[i], ps[j]); return s + ps.map((p) => n(...p)).join(''); })();
     return G.svg(230, 'Topologías en bus, estrella, anillo y malla',
       pan(5, 'BUS', bus, 'un cable compartido') + pan(165, 'ESTRELLA', star, 'todos al centro') + pan(325, 'ANILLO', ring, 'cada uno al siguiente') + pan(485, 'MALLA', mesh, 'muchos caminos'));
+  },
+  dispositivos: () => {
+    const card = (x: number, k: 'sw' | 'hub' | 'router' | 'fw' | 'cloud', name: string, l: string, lc: string, what: string[]) =>
+      `<rect x="${x}" y="14" width="118" height="196" rx="10" fill="${SHEET}" stroke="${LINE}"/><rect x="${x + 43}" y="30" width="32" height="32" rx="7" fill="#efe8d8"/><g fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round">${glyph(k, x + 59, 46)}</g>` +
+      G.t(x + 59, 84, name, { f: FONT.d, s: 15, w: 800, c: INK }) + `<rect x="${x + 22}" y="94" width="74" height="18" rx="9" fill="${lc}"/>` + G.t(x + 59, 107, l, { f: FONT.m, s: 10, c: '#fff', w: 600 }) +
+      G.t(x + 59, 136, what, { s: 11.5, c: MUTE, lh: 1.35 });
+    return G.svg(224, 'Los aparatos de una red', card(4, 'hub', 'Hub', 'capa 1', LAYER[1], ['repite la señal', 'a todos', '(ya no se usa)']) + card(130, 'sw', 'Switch', 'capa 2', LAYER[2], ['une equipos', 'de la misma red', 'usando la MAC']) + card(256, 'router', 'Router', 'capa 3', LAYER[3], ['une redes', 'distintas', 'usando la IP']) + card(382, 'fw', 'Firewall', 'capa 3-7', LAYER[8], ['decide qué', 'tráfico pasa', 'y cuál no']) + card(508, 'cloud', 'Punto de acceso', 'capa 2', LAYER[2], ['une equipos', 'por radio', '(Wi-Fi)']));
   },
 };
 
@@ -91,6 +98,16 @@ export const CONCEPTS: ConceptSet = {
       k: ['Estrella: lo normal hoy (un switch en el centro).', 'Más caminos = más resistencia a fallos, pero cuidado con los bucles.', 'Las redes grandes combinan topologías.'],
       err: 'Añadir cables «de reserva» entre switches sin activar STP: se forma un bucle y la red se cae. Lo verás en el nivel intermedio.',
       rel: ['dispositivos', 'campus'], les: 1, dg: DG.topologias,
+    },
+    {
+      id: 'dispositivos', sec: 1, t: 'Los aparatos de una red', s: 'Hub, switch, router, firewall y punto de acceso: cada uno hace un trabajo distinto.',
+      cap: 'Cada aparato trabaja en una capa distinta: cuanto más alta, más «entiende» del tráfico.',
+      b: `<p>Los nodos intermedios se distinguen por <b>cuánto entienden</b> del tráfico que pasa por ellos:</p>
+      <ul><li><b>Hub</b>: repite la señal eléctrica por todos sus puertos. No entiende nada. Hoy está en desuso.</li><li><b>Switch</b>: entiende las <b>direcciones MAC</b> y envía cada trama solo hacia su destino. Une los equipos de una misma red.</li><li><b>Router</b>: entiende las <b>direcciones IP</b> y une redes distintas: tu LAN con otra LAN o con Internet.</li><li><b>Firewall</b>: un router que además decide <b>qué tráfico se permite</b>, según reglas.</li><li><b>Punto de acceso</b> (AP): une los equipos Wi-Fi con la red cableada.</li></ul>
+      <p>Las «capas» de la etiqueta se explican en el módulo del modelo por capas. De momento, quédate con la idea: cada aparato trabaja a un nivel.</p>`,
+      k: ['Switch: misma red, por MAC.', 'Router: entre redes, por IP.', 'Firewall: router con reglas.'],
+      net: 'En la universidad: un switch TP-Link en cada rack, el firewall OPNsense como router entre redes y salida a Internet, y puntos de acceso en los edificios.',
+      rel: ['nodos', 'topologias'], les: 1, dg: DG.dispositivos,
     },
   ],
 };
