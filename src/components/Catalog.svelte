@@ -84,3 +84,41 @@
   {/if}
 {/each}
 {#if !shown.length}<p class="none">No hay módulos con esos filtros. <button class="btn sm" onclick={() => { q = ''; lv = ''; bl = ''; only = ''; }}>Quitar filtros</button></p>{/if}
+
+<style>
+  .filters { position: sticky; top: 72px; z-index: 5; padding: 12px 16px; display: grid; gap: 8px; margin-bottom: 24px; }
+  input { font: inherit; font-size: 17px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--surface-bright); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  select { font: inherit; font-size: 15px; padding: 8px 8px; border-radius: 8px; border: 1.5px solid var(--field); background: var(--sheet); }
+  .seg { display: flex; background: var(--paper-2); border-radius: 999px; padding: 4px; }
+  .seg button { border: 0; background: none; font-family: var(--fd); font-weight: 700; font-size: 14px; padding: 8px 12px; border-radius: 999px; cursor: pointer; color: var(--ink-2); }
+  .seg button.on { background: var(--ink); color: var(--paper); }
+  .lvl { margin: 0 0 44px; scroll-margin-top: 170px; }
+  .lvl header { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; margin-bottom: 16px; }
+  .ln { width: 58px; height: 58px; border-radius: 50%; background: var(--lv); color: var(--on-color); display: grid; place-items: center; font-family: var(--fd); font-weight: 800; font-size: 28px; box-shadow: 0 3px 0 var(--ink); border: 2px solid var(--ink); }
+  h2 { font-size: 30px; margin: 0; }
+  .rg { font-family: var(--fm); font-size: 14px; font-weight: 500; color: var(--lv-ink); margin-left: 8px; }
+  header p { margin: 2px 0 0; color: var(--ink-2); max-width: 42em; }
+  .lp { display: grid; gap: 8px; justify-items: end; font-family: var(--fm); font-size: 12.5px; color: var(--mute); }
+  .path { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .card { position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 178px; padding: 16px 16px 16px; border-radius: 12px; background: var(--sheet); border: 1.5px solid var(--line); text-decoration: none; color: var(--ink); transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s; border-top: 5px solid var(--lc); }
+  .card:hover { transform: translateY(-3px) rotate(-0.3deg); border-color: var(--ink); border-top-color: var(--lc); box-shadow: var(--shadow-lg); }
+  .nn { font-family: var(--fd); font-weight: 800; font-size: 30px; line-height: 1; color: var(--lv); }
+  .lay { position: absolute; top: 14px; right: 14px; font-family: var(--fm); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--lc); color: var(--on-color); }
+  .card b { font-family: var(--fd); font-size: 19px; line-height: 1.15; }
+  .card .sm { font-size: 14.5px; color: var(--ink-2); line-height: 1.35; flex: 1; }
+  .ft { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .tag { font-family: var(--fb); font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--paper-2); white-space: nowrap; }
+  .tag .lk { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.4; margin-right: 4px; vertical-align: -1px; }
+  .ft .bar { flex: 1; height: 6px; }
+  .min { font-family: var(--fm); font-size: 11.5px; color: var(--mute); }
+  .s-pronto { background: transparent; border-style: dashed; border-top-style: solid; opacity: 0.78; }
+  .s-pronto b { color: var(--ink-2); }
+  .s-en-curso .tag { background: var(--acc-t); color: var(--acc-d); }
+  .s-completado .tag, .s-convalidado .tag { background: var(--ok-t); color: var(--ok-ink); }
+  .s-bloqueado .tag { background: var(--bad-t); color: var(--bad-ink); }
+  .s-disponible .tag { background: var(--ink); color: var(--paper); }
+  .rec { box-shadow: 0 0 0 3px var(--l2), var(--shadow); }
+  .nx { position: absolute; right: 12px; bottom: -16px; background: var(--paper); padding: 0 8px; font-size: 22px; transform: rotate(-3deg); color: var(--note-ink); }
+  .none { font-size: 17px; }
+</style>
