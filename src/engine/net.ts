@@ -123,3 +123,120 @@ export function swapKind(s: NetState, id: string, kind: 'hub' | 'switch') {
   if (kind === 'switch') s.tables[id] = {};
   else delete s.tables[id];
 }
+export function tick(s: NetState, secs: number) {
+  s.clock += secs;
+  for (const t of Object.values(s.tables))
+    for (const m of Object.keys(t)) if (s.clock - t[m].t >= s.aging) delete t[m];
+}
+
+// ---------------- simulación de una trama ----------------
+export interface Hop {
+  link: string;
+  from: string;
+  to: string;
+  depth: number;
+}
+export type Ev =
+  | { k: 'learn'; depth: number; sw: string; mac: string; port: number; moved?: boolean }
+  | { k: 'flood'; depth: number; dev: string; why: 'bcast' | 'unknown' | 'hub'; ports: number[] }
+  | { k: 'forward'; depth: number; dev: string; port: number }
+  | { k: 'filter'; depth: number; dev: string; port: number }
+  | { k: 'accept'; depth: number; dev: string }
+  | { k: 'ignore'; depth: number; dev: string }
+  | { k: 'broken'; depth: number; link: string; from: string }
+  | { k: 'nolink'; depth: number; dev: string }
+  | { k: 'loop'; depth: number };
+export interface Trace {
+  src: string;
+  srcMac: string;
+  dst: string;
+  hops: Hop[];
+  evs: Ev[];
+  /** equipos finales que aceptaron la trama (era para ellos) */
+  got: string[];
+  /** equipos finales que la recibieron pero no era para ellos */
+  heard: string[];
+  /** el switch tuvo que inundar en algún momento */
+  flooded: boolean;
+  loop: boolean;
+}
+
+const MAX_HOPS = 60;
+
+/**
+ * Envía una trama desde `srcId` hacia la MAC `dst` (o BCAST).
+ * Con `commit` el aprendizaje MAC se guarda en `s`; si no, se simula sobre una copia.
+ */
+export function send(s: NetState, srcId: string, dst: string, commit = true): Trace {
+  const st: NetState = commit ? s : (JSON.parse(JSON.stringify(s)) as NetState);
+  const src = dev(st, srcId)!;
+  const tr: Trace = { src: srcId, srcMac: src.mac, dst, hops: [], evs: [], got: [], heard: [], flooded: false, loop: false };
+  const out = linksOf(st, srcId);
+  if (!out.length) {
+    tr.evs.push({ k: 'nolink', depth: 0, dev: srcId });
+    return tr;
+  }
+  type Q = { link: Link; from: string; depth: number };
+  let queue: Q[] = out.map((l) => ({ link: l, from: srcId, depth: 0 }));
+  let n = 0;
+  const seenEnd = new Set<string>();
+  while (queue.length) {
+    const next: Q[] = [];
+    for (const q of queue) {
+      if (++n > MAX_HOPS) {
+        tr.loop = true;
+        tr.evs.push({ k: 'loop', depth: q.depth });
+        queue = [];
+        break;
+      }
+      const to = other(q.link, q.from);
+      if (q.link.broken) {
+        tr.evs.push({ k: 'broken', depth: q.depth, link: q.link.id, from: q.from });
+        continue;
+      }
+      tr.hops.push({ link: q.link.id, from: q.from, to: to.dev, depth: q.depth });
+      const d = dev(st, to.dev)!;
+      const inPort = to.port;
+      const d1 = q.depth + 1;
+      if (isEnd(d.kind)) {
+        if (d.id === srcId) continue;
+        if (dst === BCAST || dst === d.mac) {
+          tr.evs.push({ k: 'accept', depth: d1, dev: d.id });
+          if (!seenEnd.has(d.id)) tr.got.push(d.id);
+        } else {
+          tr.evs.push({ k: 'ignore', depth: d1, dev: d.id });
+          if (!seenEnd.has(d.id)) tr.heard.push(d.id);
+        }
+        seenEnd.add(d.id);
+        continue;
+      }
+      const others = linksOf(st, d.id).filter((l) => l.id !== q.link.id);
+      if (d.kind === 'hub') {
+        tr.evs.push({ k: 'flood', depth: d1, dev: d.id, why: 'hub', ports: others.map((l) => portOn(l, d.id)) });
+        for (const l of others) next.push({ link: l, from: d.id, depth: d1 });
+        continue;
+      }
+      // switch
+      const t = (st.tables[d.id] ||= {});
+      const prev = t[tr.srcMac];
+      if (!prev || prev.port !== inPort) tr.evs.push({ k: 'learn', depth: d1, sw: d.id, mac: tr.srcMac, port: inPort, moved: !!prev });
+      t[tr.srcMac] = { port: inPort, t: st.clock };
+      const known = dst !== BCAST ? t[dst] : undefined;
+      if (known) {
+        if (known.port === inPort) {
+          tr.evs.push({ k: 'filter', depth: d1, dev: d.id, port: inPort });
+          continue;
+        }
+        const l = others.find((x) => portOn(x, d.id) === known.port);
+        tr.evs.push({ k: 'forward', depth: d1, dev: d.id, port: known.port });
+        if (l) next.push({ link: l, from: d.id, depth: d1 });
+      } else {
+        tr.flooded = true;
+        tr.evs.push({ k: 'flood', depth: d1, dev: d.id, why: dst === BCAST ? 'bcast' : 'unknown', ports: others.map((l) => portOn(l, d.id)) });
+        for (const l of others) next.push({ link: l, from: d.id, depth: d1 });
+      }
+    }
+    queue = next;
+  }
+  return tr;
+}
