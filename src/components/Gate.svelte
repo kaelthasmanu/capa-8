@@ -31,3 +31,15 @@
     </div>
   </div>
 {/if}
+
+<style>
+  .gate { position: fixed; inset: 0; z-index: 90; background: var(--paper-glass); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 20px; }
+  .card { max-width: 520px; padding: 32px 32px 24px; }
+  .lock { width: 54px; height: 54px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; margin-bottom: 12px; }
+  .lock svg { width: 26px; fill: none; stroke: var(--paper); stroke-width: 2; }
+  h2 { font-size: 28px; }
+  ul { padding-left: 1.2em; }
+  li { margin: 4px 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .mut { color: var(--mute); font-size: 15px; }
+</style>
