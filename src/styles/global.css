@@ -30,6 +30,13 @@
   --l7: #8a4fd8;
   --l8: #d6336c;
 
+  --lv-basico: #2e9e6a;
+  --lv-intermedio: #2d6cdf;
+  --lv-avanzado: #8a4fd8;
+  --lv-basico-ink: #1f7547;
+  --lv-intermedio-ink: #2459c0;
+  --lv-avanzado-ink: #7440c0;
+
   --fd: 'Bricolage Grotesque', system-ui, sans-serif;
   --fb: 'Atkinson Hyperlegible', system-ui, sans-serif;
   --fm: 'JetBrains Mono', ui-monospace, monospace;
