@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import HomeContinue from '../components/HomeContinue.svelte';
 import { MODULES } from '../data/curriculum';
 const ready = MODULES.filter((m) => m.ready);
 const L = [
@@ -50,5 +51,7 @@ const L = [
       </svg>
     </figure>
   </section>
+
+  <div class="wrap"><HomeContinue client:load /></div>
 
 </Base>
