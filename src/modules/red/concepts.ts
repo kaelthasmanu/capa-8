@@ -1,6 +1,6 @@
 // Módulo 1 · ¿Qué es una red? — fichas de concepto con diagramas.
 import type { ConceptSet } from '../types';
-import { G, glyph, INK, MUTE, FONT, OK, ACC, ACC_S, ACC_D, LAYER, SHEET, LINE } from '../../kit/diagram';
+import { G, glyph, INK, MUTE, FONT, OK, ACC, ACC_S, ACC_T, ACC_D, LAYER, SHEET, LINE } from '../../kit/diagram';
 
 const ORA = '#e08a12';
 const cable = (pts: [number, number][], o: { d?: boolean | string; c?: string } = {}) => G.w(pts, o.c || ORA, { sw: 3.5, d: o.d });
@@ -67,6 +67,16 @@ const DG: Record<string, () => string> = {
       G.w([[112, 112], [526, 132]], ACC, { sw: 2, m: true }) + G.t(320, 112, '«¿hablamos? uso Ethernet y TCP»', { s: 12.5, c: ACC_D, w: 700 }) +
       G.w([[528, 152], [114, 172]], OK, { sw: 2, m: true }) + G.t(320, 152, '«vale, yo también»', { s: 12.5, c: '#1d6b47', w: 700 }) +
       G.w([[112, 192], [526, 212]], ACC, { sw: 2, m: true }) + G.t(320, 192, 'datos con el formato acordado', { s: 12.5, c: ACC_D, w: 700 })),
+  medida: () =>
+    G.svg(260, 'Ancho de banda y latencia',
+      G.title(20, 28, 'ANCHO DE BANDA', INK, 'start') + G.t(20, 46, 'cuántos datos caben por segundo', { s: 12, c: MUTE, a: 'start' }) +
+      `<rect x="20" y="62" width="280" height="22" rx="11" fill="${ACC_T}" stroke="${ACC_S}"/>` + G.t(310, 78, '10 Mbps', { a: 'start', f: FONT.m, s: 12, c: INK }) +
+      `<rect x="20" y="96" width="280" height="56" rx="28" fill="${ACC_T}" stroke="${ACC_S}"/>` + G.t(310, 129, '1 Gbps', { a: 'start', f: FONT.m, s: 12, c: INK }) +
+      [0, 1, 2].map((i) => G.env(60 + i * 90, 73, INK)).join('') + [0, 1, 2, 3, 4, 5, 6, 7].map((i) => G.env(48 + (i % 4) * 70, i < 4 ? 112 : 136, INK)).join('') +
+      `<path d="M380 20v220" stroke="${LINE}" stroke-dasharray="4 5"/>` +
+      G.title(400, 28, 'LATENCIA', INK, 'start') + G.t(400, 46, 'cuánto tarda en llegar', { s: 12, c: MUTE, a: 'start' }) +
+      G.mini(420, 110, LAYER[3]) + G.mini(600, 110, LAYER[3]) + G.w([[440, 104], [580, 104]], ORA, { sw: 3 }) + G.t(510, 140, '1 ms en la misma sala', { s: 12, c: INK }) +
+      G.mini(420, 200, LAYER[3]) + G.mini(600, 200, LAYER[3]) + G.w([[440, 194], [580, 194]], ORA, { sw: 3, d: '2 7' }) + G.t(510, 230, '150 ms al otro lado del mundo', { s: 12, c: INK })),
   campus: () => {
     const ed = (x: number, y: number, n: string) => `<rect x="${x - 34}" y="${y - 22}" width="68" height="44" rx="6" fill="${SHEET}" stroke="${LINE}"/><rect x="${x - 16}" y="${y - 4}" width="32" height="9" rx="2" fill="#262c38"/>` + G.t(x, y - 9, n, { f: FONT.m, s: 10, c: INK, w: 600 });
     const fib = (a: [number, number], b: [number, number]) => G.w([a, b], '#d6336c', { sw: 2.5 });
@@ -162,6 +172,16 @@ export const CONCEPTS: ConceptSet = {
       <p>Funcionan apilados unos sobre otros, como capas. Por eso el siguiente gran tema del curso es el <b>modelo por capas</b>.</p>`,
       k: ['Protocolo = reglas comunes para comunicarse.', 'Cada protocolo hace una parte del trabajo.', 'Se apilan en capas.'],
       rel: ['red', 'cliente'], dg: DG.protocolo,
+    },
+    {
+      id: 'medida', sec: 2, t: 'Ancho de banda y latencia', s: 'Una red se mide por cuántos datos mueve por segundo y por cuánto tardan en llegar.',
+      cap: 'El ancho de banda es lo «ancho» del tubo; la latencia, lo largo del viaje.',
+      b: `<p>El <b>ancho de banda</b> es la cantidad de datos que caben por segundo, y se mide en bits por segundo: <b>Mbps</b> (millones) o <b>Gbps</b> (miles de millones). Un puerto de switch típico va a 1 Gbps; la fibra entre edificios, a 1 o 10 Gbps.</p>
+      <p>La <b>latencia</b> es el tiempo que tarda un dato en llegar, en milisegundos (<b>ms</b>). En una LAN es menos de 1 ms; hasta un servidor en otro continente pueden ser 150 ms o más.</p>
+      <p>Son cosas distintas: una descarga grande necesita ancho de banda; una videollamada o un juego, sobre todo baja latencia.</p>`,
+      k: ['Ancho de banda: cuánto (Mbps, Gbps).', 'Latencia: cuánto tarda (ms).', 'Bits (b) no son bytes (B): 8 bits = 1 byte.'],
+      err: 'Confundir Mbps con MB/s. Una conexión de 100 Mbps descarga como mucho unos 12 MB/s, porque cada byte son 8 bits.',
+      rel: ['nodos', 'tipos'], dg: DG.medida,
     },
   ],
 };
