@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Placement from '../components/Placement.svelte';
+---
+<Base title="¿Por dónde empiezo?" active="ubicacion" desc="Prueba de ubicación: 15 preguntas para saber en qué nivel empezar.">
+  <div class="wrap">
+    <section class="sheet tape box">
+      <h1>¿Por dónde empiezo?</h1>
+      <p class="lead">15 preguntas que van de lo más básico a lo avanzado. No cuenta para la nota ni da XP: solo te dice en qué nivel empezar y convalida lo que ya dominas. Si no sabes una, contesta lo que creas: es mejor que adivinar a ciegas.</p>
+      <Placement client:load />
+    </section>
+  </div>
+</Base>
