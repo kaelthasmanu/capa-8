@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { MODULES } from '../data/curriculum';
+const ready = MODULES.filter((m) => m.ready);
+const L = [
+  { n: 8, t: 'Tú', c: 'var(--l8)' },
+  { n: 7, t: 'Aplicación', c: 'var(--l7)' },
+  { n: 4, t: 'Transporte', c: 'var(--l4)' },
+  { n: 3, t: 'Red', c: 'var(--l3)' },
+  { n: 2, t: 'Enlace', c: 'var(--l2)' },
+  { n: 1, t: 'Física', c: 'var(--l1)' },
+];
+---
+<Base>
+  <section class="hero wrap">
+    <div class="copy">
+      <h1>Aprende redes de 0 a 100, tocando los cables</h1>
+      <p class="lead">Conceptos con dibujos, lecciones guiadas en un laboratorio animado, retos para pensar solo y tests que desbloquean el siguiente paso. Sin instalar nada y sin cuenta: tu progreso se guarda en este navegador.</p>
+      <div class="cta">
+        <a class="btn pri big" href="/m/que-es-una-red/" data-start-zero>Empezar desde cero</a>
+        <a class="btn big" href="/ubicacion/">Ya sé algo: ¿por dónde empiezo?</a>
+      </div>
+      <p class="hand note">{MODULES.length} módulos, {ready.length} ya con laboratorio</p>
+    </div>
+    <figure class="art" aria-hidden="true">
+      <svg viewBox="0 -40 520 480">
+        <defs>
+          <path id="trip" d="M108 34 V 352 Q108 392 150 392 H 370 Q412 392 412 352 V 34" />
+        </defs>
+        {[0, 1].map((side) => (
+          <g transform={`translate(${side ? 330 : 26},18)`}>
+            {L.map((l, i) => (
+              <g transform={`translate(0,${i * 54})`}>
+                <rect width="164" height="44" rx="8" fill="#fffdf8" stroke="#1d2330" stroke-width="1.6" />
+                <rect width="10" height="44" rx="3" fill={l.c} />
+                <text x="24" y="28" font-family="Bricolage Grotesque" font-weight="700" font-size="16" fill="#1d2330">{l.n === 8 ? '8 · Tú' : `${l.n} · ${l.t}`}</text>
+              </g>
+            ))}
+          </g>
+        ))}
+        <path d="M108 352 Q108 392 150 392 H 370 Q412 392 412 352" fill="none" stroke="#b9ae97" stroke-width="4" stroke-linecap="round" />
+        <text x="260" y="420" text-anchor="middle" font-family="Caveat" font-size="22" fill="#1c3d8c">el cable</text>
+        <g class="pkt">
+          <rect x="-15" y="-10" width="30" height="20" rx="4" fill="#2b59c3" stroke="#fff" stroke-width="1.6" />
+          <path d="M-12 -7 L0 2 L12 -7" fill="none" stroke="#fff" stroke-width="1.4" />
+          <animateMotion dur="6s" repeatCount="indefinite" rotate="0" keyPoints="0;0.32;0.68;1" keyTimes="0;0.35;0.65;1" calcMode="linear"><mpath href="#trip" /></animateMotion>
+        </g>
+        <path d="M150 6 C 200 -26, 320 -26, 370 6" fill="none" stroke="#d6336c" stroke-width="2" stroke-dasharray="5 5" />
+        <text x="260" y="-22" text-anchor="middle" font-family="Caveat" font-size="22" fill="#d6336c">baja… cruza… sube</text>
+      </svg>
+    </figure>
+  </section>
+
+</Base>
