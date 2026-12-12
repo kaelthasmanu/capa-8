@@ -1,0 +1,40 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import Quiz from './Quiz.svelte';
+  import type { QuizQ } from '../modules/types';
+  import { store, isDone } from '../progress/store.svelte';
+  import { MODULES } from '../data/curriculum';
+
+  let { mod, questions }: { mod: string; questions: QuizQ[] } = $props();
+  onMount(() => {
+    store.init();
+    store.visit(mod, 'test');
+  });
+  const best = $derived(store.p.modules[mod]?.quiz);
+  const next = MODULES.filter((m) => m.prereqs.includes(mod));
+  let wasDone = false;
+  let unlocked = $state<typeof next>([]);
+  function finish(score: number) {
+    wasDone = isDone(store.p, mod);
+    store.quizResult(mod, score);
+    unlocked = !wasDone && score >= 0.7 ? next : [];
+  }
+</script>
+
+{#if best}
+  <p class="prev" data-best>Tu mejor nota: <b>{Math.round(best.best * 100)} %</b> {best.passed ? '· aprobado ✓' : '· aún sin aprobar'}</p>
+{/if}
+<Quiz {questions} onfinish={finish} title="Test">
+  {#snippet children(score)}
+    {#if score >= 0.7}
+      {#if unlocked.length}
+        <p class="unl">Has desbloqueado: {#each unlocked as m, i}{i ? ', ' : ''}<a href={`/m/${m.id}/`}>{m.title}</a>{#if !m.ready} (próximamente){/if}{/each}.</p>
+      {:else if next.length}
+        <p class="unl">Sigue con: {#each next as m, i}{i ? ', ' : ''}<a href={`/m/${m.id}/`}>{m.title}</a>{/each}.</p>
+      {/if}
+      <a class="btn pri" href="/catalogo/">Volver al catálogo</a>
+    {:else}
+      <a class="btn" href={`/m/${mod}/conceptos/`}>Repasar los conceptos</a>
+    {/if}
+  {/snippet}
+</Quiz>
