@@ -38,3 +38,25 @@
     </div>
   </article>
 {/if}
+
+<style>
+  .no { padding: 32px 0; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tools input { flex: 1; min-width: 220px; font: inherit; font-size: 16px; padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--field); }
+  .cert { aspect-ratio: 1.414; background: var(--sheet); border: 2px solid var(--ink); padding: 16px; box-shadow: var(--shadow-lg); }
+  .in { height: 100%; border: 1.5px dashed var(--lv); padding: clamp(20px, 5%, 56px); display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center; gap: 8px; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 22px 22px; }
+  .logo { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+  .stack { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+  .stack i { height: 4px; background: var(--ink); border-radius: 2px; }
+  .logo b { font-family: var(--fd); font-size: 32px; }
+  .logo em { font-family: var(--fh); color: var(--l8); font-style: normal; font-size: 1.3em; }
+  .ct { font-size: clamp(20px, 2.4vw, 28px); margin: 0; }
+  .who { font-family: var(--fh); font-size: clamp(40px, 7vw, 72px); color: var(--acc-d); margin: 8px 0; border-bottom: 1.5px solid var(--ink); padding: 0 32px 4px; }
+  .txt { font-size: clamp(16px, 2vw, 21px); max-width: 32em; }
+  .mods { font-size: 12.5px; color: var(--mute); max-width: 60em; margin-top: 8px; }
+  .ft { display: flex; justify-content: space-between; width: 100%; margin-top: 24px; font-family: var(--fm); font-size: 13px; align-items: end; }
+  .ft .hand { font-size: 24px; }
+  @media print {
+    .cert { box-shadow: none; }
+  }
+</style>
