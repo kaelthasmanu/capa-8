@@ -41,3 +41,24 @@
     </div>
   {/each}
 </div>
+
+<style>
+  .hud { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); padding: 4px 12px 4px 4px; border-radius: 999px; background: var(--sheet); border: 1px solid var(--line); }
+  .hud:hover { border-color: var(--ink); }
+  .rk { position: relative; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--l8) var(--p), var(--paper-2) 0); }
+  .rk::before { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: var(--sheet); }
+  .rk b { position: relative; font-family: var(--fh); font-size: 22px; line-height: 1; color: var(--ink); }
+  .tx { display: flex; flex-direction: column; line-height: 1.15; font-size: 14px; }
+  .tx small { font-size: 11px; color: var(--mute); font-family: var(--fm); }
+  .tx b { font-family: var(--fd); }
+  .fl { margin-left: 8px; font-size: 13px; display: inline-flex; align-items: center; gap: 2px; color: var(--note-ink); }
+  .fl svg { width: 13px; height: 13px; fill: currentColor; }
+  .compact .tx small { display: none; }
+  .toasts { position: fixed; right: 18px; bottom: 18px; display: grid; gap: 8px; z-index: 80; }
+  .toast { display: flex; gap: 12px; align-items: center; background: var(--ink); color: var(--paper); padding: 12px 16px 12px 16px; border-radius: 12px; box-shadow: var(--shadow-lg); animation: pop 0.35s cubic-bezier(0.16, 1, 0.3, 1); max-width: 340px; }
+  .toast .ic { font-size: 30px; }
+  .toast small { display: block; font-family: var(--fb); font-size: 11px; color: var(--l2); }
+  .toast b { display: block; font-family: var(--fd); font-size: 17px; }
+  .toast span { font-size: 13.5px; opacity: 0.85; }
+  @keyframes pop { from { transform: translateY(20px) scale(0.9); opacity: 0; } }
+</style>
