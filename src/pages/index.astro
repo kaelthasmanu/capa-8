@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import HomeContinue from '../components/HomeContinue.svelte';
-import { MODULES } from '../data/curriculum';
+import { MODULES, MODES } from '../data/curriculum';
 const ready = MODULES.filter((m) => m.ready);
 const L = [
   { n: 8, t: 'Tú', c: 'var(--l8)' },
@@ -53,5 +53,14 @@ const L = [
   </section>
 
   <div class="wrap"><HomeContinue client:load /></div>
+
+  <section class="wrap how">
+    <h2>Cada tema, cinco formas de aprenderlo</h2>
+    <ol class="modes">
+      {MODES.map((m, i) => (
+        <li><span class="n">{i + 1}</span><b>{m.name}</b><p>{m.blurb}</p></li>
+      ))}
+    </ol>
+  </section>
 
 </Base>
