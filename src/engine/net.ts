@@ -254,3 +254,19 @@ export function allConnected(s: NetState) {
   for (const a of ends) for (const b of ends) if (a !== b && !reaches(s, a.id, b.id)) return false;
   return true;
 }
+/** ¿Hay un bucle físico? (más cables que equipos - 1 en algún componente) */
+export function hasLoop(s: NetState) {
+  const parent = new Map<string, string>();
+  const find = (x: string): string => {
+    while (parent.get(x) !== x) x = parent.get(x)!;
+    return x;
+  };
+  for (const d of s.devs) parent.set(d.id, d.id);
+  for (const l of s.links) {
+    const a = find(l.a.dev),
+      b = find(l.b.dev);
+    if (a === b) return true;
+    parent.set(a, b);
+  }
+  return false;
+}
