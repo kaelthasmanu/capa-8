@@ -37,6 +37,17 @@
   --lv-intermedio-ink: #2459c0;
   --lv-avanzado-ink: #7440c0;
 
+  --acc: #2b59c3;
+  --acc-d: #1c3d8c;
+  --acc-t: #e7edfa;
+  --ok: #2e9e6a;
+  --ok-t: #e3f3ea;
+  --bad: #d64545;
+  --bad-t: #fbe7e5;
+  --warn: #d98a12;
+  --warn-t: #fbf0d8;
+  --hl: rgba(242, 165, 65, 0.42);
+
   --fd: 'Bricolage Grotesque', system-ui, sans-serif;
   --fb: 'Atkinson Hyperlegible', system-ui, sans-serif;
   --fm: 'JetBrains Mono', ui-monospace, monospace;
