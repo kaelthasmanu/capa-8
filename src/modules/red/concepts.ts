@@ -1,6 +1,6 @@
 // Módulo 1 · ¿Qué es una red? — fichas de concepto con diagramas.
 import type { ConceptSet } from '../types';
-import { G, glyph, INK, MUTE, FONT, ACC, ACC_S, LAYER, SHEET, LINE } from '../../kit/diagram';
+import { G, glyph, INK, MUTE, FONT, OK, ACC, ACC_S, ACC_D, LAYER, SHEET, LINE } from '../../kit/diagram';
 
 const ORA = '#e08a12';
 const cable = (pts: [number, number][], o: { d?: boolean | string; c?: string } = {}) => G.w(pts, o.c || ORA, { sw: 3.5, d: o.d });
@@ -60,6 +60,13 @@ const DG: Record<string, () => string> = {
       `<path d="M320 20v210" stroke="${LINE}" stroke-dasharray="4 5"/>` +
       G.title(480, 26, 'ENTRE IGUALES (P2P)') + G.t(480, 60, 'todos piden y ofrecen', { s: 12, c: MUTE }) +
       (() => { const ps: [number, number][] = [[400, 120], [560, 120], [420, 210], [540, 210]]; let s = ''; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) s += G.w([ps[i], ps[j]], ACC_S, { sw: 2 }); return s + ps.map(([x, y], i) => G.mini(x, y, LAYER[3], 'PC ' + (i + 1), y > 150)).join(''); })()),
+  protocolo: () =>
+    G.svg(240, 'Un protocolo es un acuerdo sobre cómo hablar',
+      G.dev(110, 60, 'pc', 'PC-A') + G.dev(530, 60, 'pc', 'PC-B') +
+      G.w([[110, 86], [110, 225]], LINE, { sw: 2, d: '4 4' }) + G.w([[530, 86], [530, 225]], LINE, { sw: 2, d: '4 4' }) +
+      G.w([[112, 112], [526, 132]], ACC, { sw: 2, m: true }) + G.t(320, 112, '«¿hablamos? uso Ethernet y TCP»', { s: 12.5, c: ACC_D, w: 700 }) +
+      G.w([[528, 152], [114, 172]], OK, { sw: 2, m: true }) + G.t(320, 152, '«vale, yo también»', { s: 12.5, c: '#1d6b47', w: 700 }) +
+      G.w([[112, 192], [526, 212]], ACC, { sw: 2, m: true }) + G.t(320, 192, 'datos con el formato acordado', { s: 12.5, c: ACC_D, w: 700 })),
   campus: () => {
     const ed = (x: number, y: number, n: string) => `<rect x="${x - 34}" y="${y - 22}" width="68" height="44" rx="6" fill="${SHEET}" stroke="${LINE}"/><rect x="${x - 16}" y="${y - 4}" width="32" height="9" rx="2" fill="#262c38"/>` + G.t(x, y - 9, n, { f: FONT.m, s: 10, c: INK, w: 600 });
     const fib = (a: [number, number], b: [number, number]) => G.w([a, b], '#d6336c', { sw: 2.5 });
@@ -146,6 +153,15 @@ export const CONCEPTS: ConceptSet = {
       k: ['Servidor: ofrece y espera.', 'Cliente: pide cuando lo necesita.', 'P2P: todos hacen las dos cosas.'],
       net: 'pve50 es un servidor Proxmox: dentro tiene máquinas virtuales que dan servicios (web, bases de datos) a los clientes de toda la universidad.',
       rel: ['protocolo', 'red'], dg: DG.cliente,
+    },
+    {
+      id: 'protocolo', sec: 2, t: 'Protocolos: las reglas comunes', s: 'Para entenderse, dos equipos deben seguir las mismas reglas: eso es un protocolo.',
+      cap: 'Antes de enviar datos, los equipos se ponen de acuerdo en cómo hacerlo.',
+      b: `<p>Un <b>protocolo</b> es un conjunto de reglas que dice <b>cómo se forma un mensaje</b>, <b>en qué orden</b> se envían las cosas y <b>qué hacer si algo falla</b>. Igual que dos personas necesitan un idioma común, dos equipos necesitan protocolos comunes.</p>
+      <p>Hay muchos y cada uno hace una parte del trabajo: <b>Ethernet</b> lleva los datos por el cable de un equipo al siguiente, <b>IP</b> los lleva de una red a otra, <b>TCP</b> se asegura de que lleguen completos y en orden, <b>HTTP</b> pide páginas web…</p>
+      <p>Funcionan apilados unos sobre otros, como capas. Por eso el siguiente gran tema del curso es el <b>modelo por capas</b>.</p>`,
+      k: ['Protocolo = reglas comunes para comunicarse.', 'Cada protocolo hace una parte del trabajo.', 'Se apilan en capas.'],
+      rel: ['red', 'cliente'], dg: DG.protocolo,
     },
   ],
 };
