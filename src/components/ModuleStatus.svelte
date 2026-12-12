@@ -60,3 +60,25 @@
     </a>
   {/each}
 </div>
+
+<style>
+  .st { background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 12px; padding: 16px 16px; box-shadow: 0 3px 0 var(--ink); }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .badge { font-family: var(--fb); font-size: 12px; padding: 4px 8px; border-radius: 999px; background: var(--paper-2); }
+  .s-en-curso { background: var(--acc-t); color: var(--acc-d); }
+  .s-completado, .s-convalidado { background: var(--ok-t); color: var(--ok-ink); }
+  .s-bloqueado { background: var(--bad-t); color: var(--bad-ink); }
+  .pc { font-family: var(--fd); font-weight: 800; font-size: 22px; }
+  .lock p { font-size: 15px; margin: 12px 0 8px; }
+  .go { margin-top: 16px; width: 100%; justify-content: center; }
+  .modes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+  .md { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 16px 16px 16px; border-radius: 12px; background: var(--sheet); border: 1.5px solid var(--line); text-decoration: none; color: var(--ink); transition: transform 0.15s, border-color 0.15s; }
+  .md:hover { transform: translateY(-2px); border-color: var(--ink); }
+  .md .n { position: absolute; top: 10px; right: 12px; font-family: var(--fh); font-size: 26px; color: var(--mute); line-height: 1; }
+  .md svg { width: 30px; height: 30px; fill: none; stroke: var(--lv); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+  .md b { font-family: var(--fd); font-size: 19px; }
+  .md .bl { font-size: 14px; color: var(--ink-2); line-height: 1.35; flex: 1; }
+  .md small { font-family: var(--fm); font-size: 11.5px; color: var(--mute); margin-top: 8px; }
+  .md.ok { border-color: var(--ok); background: linear-gradient(var(--ok-t), var(--sheet) 60%); }
+  .md.ok small { color: var(--ok-ink); }
+</style>
