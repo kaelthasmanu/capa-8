@@ -56,4 +56,17 @@
   --r: 8px;
   --shadow: 0 1px 0 rgba(60, 45, 20, 0.05), 0 10px 28px -16px rgba(60, 45, 20, 0.35);
   --shadow-lg: 0 2px 0 rgba(60, 45, 20, 0.05), 0 24px 50px -24px rgba(60, 45, 20, 0.45);
+
+  --sheet-2: #fbf7ee;
+  --on-color: #fffdf8;
+  --surface-bright: #fffefb;
+  --ok-ink: #1d6b47;
+  --bad-ink: #9b2f28;
+  --warn-ink: #7f5506;
+  --note-ink: #a85f0c;
+  --key-t: #fff8e8;
+  --bad-line: #eaa6a1;
+  --acc-line: #c7d4f2;
+  --code-bg: #1f2430;
+  --code-ink: #e9e4d6;
 }
