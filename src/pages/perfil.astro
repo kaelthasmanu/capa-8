@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Profile from '../components/Profile.svelte';
+import { TOTALS } from '../modules/registry';
+---
+<Base title="Mi progreso" active="perfil">
+  <div class="wrap">
+    <header class="hd"><h1>Mi progreso</h1></header>
+    <Profile client:load totals={TOTALS} />
+  </div>
+</Base>
