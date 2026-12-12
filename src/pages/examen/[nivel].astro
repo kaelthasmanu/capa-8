@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Exam from '../../components/Exam.svelte';
+import { LEVELS, modulesOfLevel, type Level } from '../../data/curriculum';
+import { CONTENT } from '../../modules/registry';
+
+export function getStaticPaths() {
+  return LEVELS.map((l) => ({ params: { nivel: l.id }, props: { l } }));
+}
+const { l } = Astro.props as { l: Level };
+const pool = modulesOfLevel(l.id).flatMap((m) => (CONTENT[m.id]?.quiz ?? []).map((q) => ({ ...q, tag: m.title })));
+---
+<Base title={`Examen · ${l.name}`} active="catalogo">
+  <div class={`wrap lv-${l.id}`}>
+    <section class="sheet tape box">
+      <h1>Examen del nivel {l.name}</h1>
+      <p class="lead">15 preguntas al azar de todos los módulos del nivel. Con un <b>75 %</b> lo apruebas, ganas 200 XP y un certificado imprimible.</p>
+      <Exam client:load level={l.id} pool={pool} />
+    </section>
+  </div>
+</Base>
