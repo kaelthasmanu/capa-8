@@ -188,3 +188,11 @@ export const blockOf = (id: BlockId) => BLOCKS.find((b) => b.id === id)!;
 export const modulesOfLevel = (id: LevelId) => MODULES.filter((m) => m.level === id);
 
 /** Modos de cada módulo, en el orden en que se recomiendan. */
+export const MODES = [
+  { id: 'conceptos', name: 'Conceptos', blurb: 'La teoría, con diagramas y sin prisas.' },
+  { id: 'aprender', name: 'Aprender', blurb: 'Lecciones guiadas paso a paso en el laboratorio.' },
+  { id: 'retos', name: 'Retos', blurb: 'Problemas para resolver solo. Menos pistas, más estrellas.' },
+  { id: 'libre', name: 'Libre', blurb: 'El laboratorio entero para probar lo que quieras.' },
+  { id: 'test', name: 'Test', blurb: 'Apruébalo para completar el módulo y desbloquear los siguientes.' },
+] as const;
+export type ModeId = (typeof MODES)[number]['id'];
