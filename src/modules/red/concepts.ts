@@ -52,6 +52,16 @@ const DG: Record<string, () => string> = {
       G.t(x + 59, 136, what, { s: 11.5, c: MUTE, lh: 1.35 });
     return G.svg(224, 'Los aparatos de una red', card(4, 'hub', 'Hub', 'capa 1', LAYER[1], ['repite la señal', 'a todos', '(ya no se usa)']) + card(130, 'sw', 'Switch', 'capa 2', LAYER[2], ['une equipos', 'de la misma red', 'usando la MAC']) + card(256, 'router', 'Router', 'capa 3', LAYER[3], ['une redes', 'distintas', 'usando la IP']) + card(382, 'fw', 'Firewall', 'capa 3-7', LAYER[8], ['decide qué', 'tráfico pasa', 'y cuál no']) + card(508, 'cloud', 'Punto de acceso', 'capa 2', LAYER[2], ['une equipos', 'por radio', '(Wi-Fi)']));
   },
+  campus: () => {
+    const ed = (x: number, y: number, n: string) => `<rect x="${x - 34}" y="${y - 22}" width="68" height="44" rx="6" fill="${SHEET}" stroke="${LINE}"/><rect x="${x - 16}" y="${y - 4}" width="32" height="9" rx="2" fill="#262c38"/>` + G.t(x, y - 9, n, { f: FONT.m, s: 10, c: INK, w: 600 });
+    const fib = (a: [number, number], b: [number, number]) => G.w([a, b], '#d6336c', { sw: 2.5 });
+    return G.svg(300, 'La red de un campus universitario',
+      fib([320, 150], [110, 70]) + fib([320, 150], [110, 230]) + fib([320, 150], [530, 230]) + fib([320, 150], [320, 262]) + G.w([[320, 150], [530, 70]], INK, { sw: 3 }) +
+      ed(110, 70, 'E1') + ed(110, 230, 'E18') + ed(530, 230, 'E25') + ed(320, 262, 'E4') +
+      `<rect x="268" y="124" width="104" height="52" rx="8" fill="#262c38"/>` + G.t(320, 146, 'NÚCLEO', { f: FONT.m, s: 11, c: '#e9e4d6', w: 600, ls: '.1em' }) + G.t(320, 164, 'switch principal', { s: 11, c: '#a7adb8' }) +
+      G.dev(530, 70, 'fw', 'Firewall', 'OPNsense') + G.w([[596, 70], [628, 70]], LAYER[7], { sw: 2, d: '5 4', m: true }) + G.t(600, 104, 'Internet →', { s: 11.5, c: LAYER[7], w: 700, a: 'start' }) +
+      G.chip(20, 292 - 6, '#d6336c', 'fibra entre edificios'));
+  },
 };
 
 
@@ -108,6 +118,16 @@ export const CONCEPTS: ConceptSet = {
       k: ['Switch: misma red, por MAC.', 'Router: entre redes, por IP.', 'Firewall: router con reglas.'],
       net: 'En la universidad: un switch TP-Link en cada rack, el firewall OPNsense como router entre redes y salida a Internet, y puntos de acceso en los edificios.',
       rel: ['nodos', 'topologias'], les: 1, dg: DG.dispositivos,
+    },
+    {
+      id: 'campus', sec: 1, t: 'La red de un campus', s: 'Edificios con su switch, unidos por fibra a un núcleo, y un firewall que sale a Internet.',
+      cap: 'Esquema simplificado: el núcleo en el centro, la fibra hacia cada edificio y el firewall como salida.',
+      b: `<p>Las redes grandes se diseñan por niveles:</p>
+      <ul><li><b>Acceso</b>: los switches donde se conectan los PC, impresoras y puntos de acceso de cada edificio o planta.</li><li><b>Núcleo</b>: uno o varios switches potentes en el centro de datos, a los que llega la fibra de todos los edificios.</li><li><b>Borde</b>: el firewall o router que conecta el campus con Internet y con otras sedes.</li></ul>
+      <p>Así, si un edificio tiene un problema, no afecta a los demás, y el tráfico entre edificios pasa siempre por un punto controlado.</p>`,
+      k: ['Acceso → núcleo → borde.', 'Fibra entre edificios, cobre dentro.', 'Todo sale a Internet por el firewall.'],
+      net: 'Es justo el modelo de la UMCC: switches en cada edificio (E1, E4, E18, E25…), la fibra hasta el núcleo y OPNsense como frontera. En el proyecto final del curso diseñarás uno completo.',
+      rel: ['tipos', 'dispositivos', 'nodos'], les: 3, dg: DG.campus,
     },
   ],
 };
