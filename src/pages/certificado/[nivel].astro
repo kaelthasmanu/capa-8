@@ -10,3 +10,12 @@ const { l } = Astro.props as { l: Level };
 <Base title={`Certificado · ${l.name}`} bare>
   <div class="wrap page"><Certificate client:load level={l.id} /></div>
 </Base>
+<style is:global>
+  .page { margin-top: 24px; }
+  @media print {
+    @page { size: A4 landscape; margin: 10mm; }
+    header.top, .no-print { display: none !important; }
+    body { background: var(--surface-bright) !important; }
+    .page { margin: 0; width: 100%; }
+  }
+</style>
