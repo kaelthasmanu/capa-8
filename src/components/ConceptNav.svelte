@@ -39,3 +39,20 @@
   {/each}
   {#if !items.some(hit)}<p class="mut">No hay conceptos con ese texto.</p>{/if}
 </div>
+
+<style>
+  .cxs { padding: 16px 16px 8px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+  .cnt { font-family: var(--fm); font-size: 12px; color: var(--mute); }
+  .cnt b { color: var(--ink); font-size: 15px; }
+  .bar { height: 6px; }
+  input { font: inherit; font-size: 15px; padding: 8px 12px; border-radius: 999px; border: 1.5px solid var(--field); background: var(--sheet); }
+  .cxl { overflow: auto; padding: 4px 8px 16px; }
+  h4 { font-family: var(--fb); font-size: 11px; font-weight: 600; color: var(--mute); margin: 16px 8px 8px; }
+  a { display: flex; gap: 8px; align-items: center; padding: 8px 8px; border-radius: 8px; text-decoration: none; color: var(--ink-2); font-size: 15px; line-height: 1.25; }
+  a:hover { background: var(--paper-2); color: var(--ink); }
+  a i { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-family: var(--fd); font-weight: 800; font-size: 12px; background: var(--paper-2); color: var(--ink-2); }
+  a.rd i { background: var(--ok-t); color: var(--ok); }
+  a.on { background: var(--ink); color: var(--paper); }
+  a.on i { background: var(--l2); color: var(--ink); }
+  .mut { color: var(--mute); padding: 8px; font-size: 14px; }
+</style>
