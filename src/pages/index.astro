@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import HomeContinue from '../components/HomeContinue.svelte';
-import { MODULES, MODES } from '../data/curriculum';
+import { MODULES, LEVELS, MODES, modulesOfLevel } from '../data/curriculum';
 const ready = MODULES.filter((m) => m.ready);
 const L = [
   { n: 8, t: 'Tú', c: 'var(--l8)' },
@@ -61,6 +61,24 @@ const L = [
         <li><span class="n">{i + 1}</span><b>{m.name}</b><p>{m.blurb}</p></li>
       ))}
     </ol>
+  </section>
+
+  <section class="wrap lvls">
+    <h2>Tres niveles, un camino</h2>
+    <div class="lg">
+      {LEVELS.map((l) => {
+        const ms = modulesOfLevel(l.id);
+        return (
+          <a class={`lv sheet lv-${l.id}`} href={`/catalogo/#${l.id}`}>
+            <span class="ln">{l.n}</span>
+            <h3>{l.name}</h3>
+            <p>{l.blurb} <span class="rg">Del {l.range} del curso.</span></p>
+            <ul>{ms.slice(0, 5).map((m) => <li class={m.ready ? 'ok' : ''}>{m.title}</li>)}{ms.length > 5 && <li class="more">y {ms.length - 5} más…</li>}</ul>
+            <span class="go">Ver el nivel</span>
+          </a>
+        );
+      })}
+    </div>
   </section>
 
 </Base>
