@@ -28,3 +28,10 @@
     </div>
   </div>
 {/if}
+
+<style>
+  .cont { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 16px 24px; border: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink); margin-top: 32px; }
+  h3 { font-size: 24px; margin: 4px 0 2px; }
+  .meta { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; color: var(--ink-2); font-size: 15px; }
+  .bt { display: flex; flex-wrap: wrap; gap: 8px; }
+</style>
