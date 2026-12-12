@@ -1,0 +1,34 @@
+/* Capa 8, cuaderno de laboratorio */
+@import '@fontsource/bricolage-grotesque/500.css';
+@import '@fontsource/bricolage-grotesque/700.css';
+@import '@fontsource/bricolage-grotesque/800.css';
+@import '@fontsource/atkinson-hyperlegible/400.css';
+@import '@fontsource/atkinson-hyperlegible/400-italic.css';
+@import '@fontsource/atkinson-hyperlegible/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/600.css';
+@import '@fontsource/caveat/600.css';
+
+:root {
+  --paper: #f6f1e6;
+  --paper-2: #efe8d8;
+  --paper-3: #e6dcc6;
+  --sheet: #fffdf8;
+  --ink: #1d2330;
+  --ink-2: #4a5163;
+  --mute: #62656f;
+  --line: #ddd3bf;
+  --line-2: #cfc5ae;
+  --field: #8a8273;
+  --coach: #a86d0c;
+  --grid: rgba(29, 35, 48, 0.055);
+
+  --fd: 'Bricolage Grotesque', system-ui, sans-serif;
+  --fb: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --fm: 'JetBrains Mono', ui-monospace, monospace;
+  --fh: 'Caveat', cursive;
+
+  --r: 8px;
+  --shadow: 0 1px 0 rgba(60, 45, 20, 0.05), 0 10px 28px -16px rgba(60, 45, 20, 0.35);
+  --shadow-lg: 0 2px 0 rgba(60, 45, 20, 0.05), 0 24px 50px -24px rgba(60, 45, 20, 0.45);
+}
