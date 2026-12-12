@@ -1,0 +1,92 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ModuleStatus from '../../../components/ModuleStatus.svelte';
+import { MODULES, byId, levelOf, blockOf, LAYER_NAMES, type ModuleMeta } from '../../../data/curriculum';
+import { CONTENT, totalsOf } from '../../../modules/registry';
+
+export function getStaticPaths() {
+  return MODULES.map((m) => ({ params: { id: m.id }, props: { m } }));
+}
+const { m } = Astro.props as { m: ModuleMeta };
+const lv = levelOf(m.level);
+const pre = m.prereqs.map((x) => byId(x)!).filter(Boolean);
+const nextM = MODULES.filter((x) => x.prereqs.includes(m.id));
+const c = CONTENT[m.id];
+const i = MODULES.indexOf(m);
+const prev = MODULES[i - 1],
+  next = MODULES[i + 1];
+---
+<Base title={m.title} desc={m.summary} active="catalogo">
+  <div class={`wrap lv-${m.level}`}>
+    <nav class="crumb"><a href="/catalogo/">Catálogo</a> › <a href={`/catalogo/#${m.level}`}>{lv.name}</a> › <span>Módulo {m.n}</span></nav>
+    <header class="hd">
+      <div class="num" aria-hidden="true">{String(m.n).padStart(2, '0')}</div>
+      <div>
+        <div class="chips">
+          <span class="chip lv">{lv.name}</span>
+          <span class={`chip layer layer-${m.layer}`}><i></i>{LAYER_NAMES[m.layer]}</span>
+          <span class="chip">{blockOf(m.block).name}</span>
+          <span class="chip">≈ {m.min} min</span>
+        </div>
+        <h1>{m.title}</h1>
+        <p class="lead">{m.summary}</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="sheet tape goals">
+        <h2 class="hand">Al terminar sabrás…</h2>
+        <ul>{m.goals.map((g) => <li>{g}</li>)}</ul>
+        {pre.length > 0 && (
+          <div class="pre">
+            <h3>Antes conviene haber hecho</h3>
+            <ul>{pre.map((p) => <li><a href={`/m/${p.id}/`}>Módulo {p.n}: {p.title}</a>{!p.ready && <span class="mut"> (próximamente)</span>}</li>)}</ul>
+          </div>
+        )}
+        {nextM.length > 0 && (
+          <div class="pre">
+            <h3>Abre la puerta a</h3>
+            <ul>{nextM.map((p) => <li><a href={`/m/${p.id}/`}>Módulo {p.n}: {p.title}</a></li>)}</ul>
+          </div>
+        )}
+      </section>
+      <aside>
+        {m.ready && c ? (
+          <ModuleStatus client:load id={m.id} totals={totalsOf(m.id)} lessons={c.lessons} challenges={c.challenges} />
+        ) : (
+          <div class="soon sheet">
+            <h2 class="soon-h">Próximamente</h2>
+            <p>Este módulo está en el temario pero todavía no tiene laboratorio. Mientras tanto, sigue con los que ya están listos.</p>
+            <a class="btn" href="/catalogo/">Ver los módulos disponibles</a>
+          </div>
+        )}
+      </aside>
+    </div>
+
+    {m.ready && c && (
+      <section class="cont" aria-label="Contenido del módulo">
+        <details class="ls" open>
+          <summary><h3>Lecciones</h3><span class="n">{c.lessons.length}</span></summary>
+          <ol>{c.lessons.map((l, k) => <li><a href={`/m/${m.id}/aprender/?n=${k + 1}`}>{l.title}</a></li>)}</ol>
+        </details>
+        <details class="ls" open>
+          <summary><h3>Retos</h3><span class="n">{c.challenges.length}</span></summary>
+          <ol>{c.challenges.map((r, k) => <li><a href={`/m/${m.id}/retos/?n=${k + 1}`}>{r.title}</a> {r.lvl && <span class="mut">({r.lvl.toLowerCase()})</span>}</li>)}</ol>
+        </details>
+        <details class="ls" open>
+          <summary><h3>Conceptos</h3><span class="n">{c.concepts.items.length}</span></summary>
+          <ol class="cx">{c.concepts.items.map((x) => <li><a href={`/m/${m.id}/conceptos/${x.id}/`}>{x.t}</a></li>)}</ol>
+        </details>
+      </section>
+      <script is:inline>
+        // en pantallas estrechas las listas empiezan plegadas para que el paso al módulo siguiente quede a mano
+        if (matchMedia('(max-width: 60rem)').matches) document.querySelectorAll('details.ls').forEach((d) => (d.open = false));
+      </script>
+    )}
+
+    <nav class="pn" aria-label="Otros módulos">
+      {prev ? <a href={`/m/${prev.id}/`} data-prev-mod><small>Módulo anterior</small><b>{prev.n}. {prev.title}</b></a> : <span />}
+      {next && <a class="nx" href={`/m/${next.id}/`} data-next-mod><small>Módulo siguiente</small><b>{next.n}. {next.title}</b>{!next.ready && <span class="mut">próximamente</span>}</a>}
+    </nav>
+  </div>
+</Base>
