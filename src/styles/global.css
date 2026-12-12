@@ -116,3 +116,8 @@ img, svg { max-width: 100%; }
 button { font: inherit; color: inherit; }
 ::selection { background: var(--hl); }
 :focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.hand { font-family: var(--fh); font-weight: 600; font-size: 1.35em; color: var(--acc-d); line-height: 1; }
+.kicker { font-family: var(--fb); font-size: 14px; color: var(--mute); }
+.mut { color: var(--mute); }
