@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import HudXp from '../components/HudXp.svelte';
+interface Props { title?: string; desc?: string; active?: string; bare?: boolean }
+const { title, desc = 'Aprende redes de cero a cien con conceptos, laboratorios animados, retos y tests.', active = '', bare = false } = Astro.props;
+const full = title ? `${title} · Capa 8` : 'Capa 8 · Aprende redes de 0 a 100';
+const nav = [
+  { href: '/catalogo/', label: 'Catálogo', id: 'catalogo' },
+  { href: '/ubicacion/', label: '¿Por dónde empiezo?', id: 'ubicacion' },
+  { href: '/perfil/', label: 'Mi progreso', id: 'perfil' },
+];
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={desc} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f6f1e6" />
+  </head>
+  <body class={bare ? 'bare' : ''}>
+    <header class="top">
+      <div class="wrap row">
+        <a href="/" class="home" aria-label="Capa 8, inicio"><Logo /></a>
+        <nav aria-label="Principal">
+          {nav.map((n) => <a href={n.href} class={active === n.id ? 'on' : ''}>{n.label}</a>)}
+        </nav>
+        <HudXp client:load />
+      </div>
+    </header>
+    <main><slot /></main>
+    {!bare && (
+      <footer class="foot">
+        <div class="wrap">
+          <span>Capa 8 · curso de redes de 0 a 100.</span>
+          <span class="mut">Tu progreso se guarda solo en este navegador. Puedes exportarlo desde <a href="/perfil/">Mi progreso</a>.</span>
+        </div>
+      </footer>
+    )}
+  </body>
+</html>
