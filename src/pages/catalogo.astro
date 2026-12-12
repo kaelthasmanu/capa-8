@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Catalog from '../components/Catalog.svelte';
+import { MODULES } from '../data/curriculum';
+import { TOTALS } from '../modules/registry';
+const ready = MODULES.filter((m) => m.ready).length;
+---
+<Base title="Catálogo" active="catalogo" desc="Todos los módulos del curso de redes, del nivel básico al avanzado.">
+  <div class="wrap">
+    <header class="hd">
+      <h1>¿Qué quieres aprender hoy?</h1>
+      <p>{MODULES.length} módulos en tres niveles. Cada uno tiene <b>conceptos</b>, <b>lecciones guiadas</b>, <b>retos</b>, <b>modo libre</b> y un <b>test</b>. Hoy hay {ready} con laboratorio; el resto se va abriendo poco a poco.</p>
+    </header>
+    <Catalog client:load totals={TOTALS} />
+  </div>
+</Base>
