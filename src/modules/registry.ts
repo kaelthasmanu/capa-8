@@ -1,0 +1,19 @@
+// Contenido de los módulos que ya existen (lo usan las páginas estáticas).
+import type { ConceptSet, QuizQ } from './types';
+
+export interface ModuleContent {
+  concepts: ConceptSet;
+  quiz: QuizQ[];
+  lessons: { id: string; title: string }[];
+  challenges: { id: string; title: string; lvl: string }[];
+}
+const pick = (a: { id: string; title: string; lvl?: string }[]) => a.map(({ id, title, lvl }) => ({ id, title, lvl: lvl || '' }));
+
+export const CONTENT: Record<string, ModuleContent> = {
+};
+
+export const totalsOf = (id: string) => {
+  const c = CONTENT[id];
+  return c ? { concepts: c.concepts.items.length, lessons: c.lessons.length, challenges: c.challenges.length } : { concepts: 0, lessons: 0, challenges: 0 };
+};
+export const TOTALS = Object.fromEntries(Object.keys(CONTENT).map((k) => [k, totalsOf(k)]));
