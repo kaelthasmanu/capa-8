@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { newState, addDev, connect, send, BCAST, reaches, allConnected, tick, disconnect } from '../src/engine/net';
+import { newState, addDev, connect, send, BCAST, reaches, allConnected, tick, swapKind, disconnect } from '../src/engine/net';
 
 function office(kind: 'hub' | 'switch' = 'switch') {
   const s = newState();
@@ -68,5 +68,22 @@ describe('switch', () => {
     send(s, a.id, b.mac);
     disconnect(s, s.links[0].id);
     expect(s.tables[sw.id][a.mac]).toBeUndefined();
+  });
+});
+
+describe('hub', () => {
+  it('repite a todos y no aprende', () => {
+    const { s, a, b } = office('hub');
+    const t = send(s, a.id, b.mac);
+    expect(t.got).toEqual(['b']);
+    expect(t.heard).toEqual(['c']);
+    send(s, b.id, a.mac);
+    expect(send(s, a.id, b.mac).heard).toEqual(['c']);
+  });
+  it('cambiar el hub por un switch deja de repetir', () => {
+    const { s, a, b, sw } = office('hub');
+    swapKind(s, sw.id, 'switch');
+    send(s, a.id, b.mac); send(s, b.id, a.mac);
+    expect(send(s, a.id, b.mac).heard).toEqual([]);
   });
 });
