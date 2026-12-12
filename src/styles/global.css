@@ -170,3 +170,29 @@ button { font: inherit; color: inherit; }
 .btn.ghost { border-color: transparent; box-shadow: none; background: transparent; }
 .btn.ghost:hover { background: var(--paper-2); }
 .btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+/* chips */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--fb);
+  font-size: 13px;
+  border: 1px solid var(--line-2);
+  background: var(--sheet);
+  white-space: nowrap;
+}
+.chip i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.layer-1 { --lc: var(--l1); }
+.layer-2 { --lc: var(--l2); }
+.layer-3 { --lc: var(--l3); }
+.layer-4 { --lc: var(--l4); }
+.layer-7 { --lc: var(--l7); }
+.layer-8 { --lc: var(--l8); }
+.chip.layer i { background: var(--lc); }
+.lv-basico { --lv: var(--lv-basico); --lv-ink: var(--lv-basico-ink); }
+.lv-intermedio { --lv: var(--lv-intermedio); --lv-ink: var(--lv-intermedio-ink); }
+.lv-avanzado { --lv: var(--lv-avanzado); --lv-ink: var(--lv-avanzado-ink); }
+.chip.lv { border-color: var(--lv); color: var(--lv-ink); font-weight: 600; }
