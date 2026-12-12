@@ -1,0 +1,254 @@
+<script lang="ts">
+  import { NL, nev } from './store.svelte';
+  import { CAP, MARK } from './run.svelte';
+  import { UI, toast } from '../shell/ui.svelte';
+  import { connect, disconnect, removeDev, addDev, isEnd, dev as getDev, KIND_NAME, type Kind, type Dev } from '../../engine/net';
+  import { glyph } from '../../kit/diagram';
+
+  const W = 1000,
+    H = 560;
+  let svg: SVGSVGElement;
+
+  const S = $derived(NL.S);
+  const end = (d: Dev) => isEnd(d.kind);
+  const cardW = (d: Dev) => (end(d) ? 128 : 150);
+  const cardH = (d: Dev) => (end(d) ? (NL.showMac ? 62 : 52) : 50);
+
+  function pt(e: PointerEvent) {
+    const p = svg.createSVGPoint();
+    p.x = e.clientX;
+    p.y = e.clientY;
+    const r = p.matrixTransform(svg.getScreenCTM()!.inverse());
+    return { x: r.x, y: r.y };
+  }
+
+  let drag: { id: string; dx: number; dy: number; sx: number; sy: number; moved: boolean } | null = null;
+  function down(e: PointerEvent, d: Dev) {
+    if (NL.tool !== 'sel') return;
+    const p = pt(e);
+    drag = { id: d.id, dx: d.x - p.x, dy: d.y - p.y, sx: p.x, sy: p.y, moved: false };
+    (e.currentTarget as Element).setPointerCapture(e.pointerId);
+  }
+  function moveP(e: PointerEvent) {
+    if (!drag || NL.busy) return;
+    const p = pt(e);
+    if (!drag.moved && Math.hypot(p.x - drag.sx, p.y - drag.sy) < 5) return;
+    drag.moved = true;
+    const d = getDev(NL.S, drag.id);
+    if (!d) return;
+    d.x = Math.round(Math.min(W - 80, Math.max(80, p.x + drag.dx)));
+    d.y = Math.round(Math.min(H - 60, Math.max(50, p.y + drag.dy)));
+  }
+  function up(d: Dev) {
+    const moved = drag?.moved;
+    drag = null;
+    if (!moved) clickDev(d);
+  }
+
+  function clickDev(d: Dev) {
+    if (NL.tool === 'cable') {
+      if (!NL.pick) {
+        NL.pick = d.id;
+        return;
+      }
+      if (NL.pick === d.id) {
+        NL.pick = null;
+        return;
+      }
+      const r = connect(NL.S, NL.pick, d.id);
+      if (r.ok) {
+        const a = getDev(NL.S, NL.pick)!;
+        toast(`Cable conectado: ${a.name} (puerto ${r.link.a.port}) ↔ ${d.name} (puerto ${r.link.b.port}).`);
+        nev.add('cable');
+      } else {
+        toast(r.why, 'e');
+        nev.add('cable-fail');
+      }
+      NL.pick = null;
+      return;
+    }
+    if (NL.tool === 'del') {
+      if (UI.mode !== 'libre') return toast('En este escenario solo puedes quitar cables. En el modo libre también equipos.', 'e');
+      removeDev(NL.S, d.id);
+      if (NL.sel?.id === d.id) NL.sel = null;
+      return;
+    }
+    NL.sel = { k: 'dev', id: d.id };
+    nev.add('insp-' + d.name);
+    UI.side = 'ficha';
+  }
+  function clickLink(id: string) {
+    if (NL.tool === 'del') {
+      disconnect(NL.S, id);
+      nev.add('uncable');
+      if (NL.sel?.id === id) NL.sel = null;
+      return;
+    }
+    if (NL.tool !== 'sel') return;
+    NL.sel = { k: 'link', id };
+    UI.side = 'ficha';
+  }
+
+  function addKind(k: Kind) {
+    const n = NL.S.devs.filter((d) => d.kind === k).length + 1;
+    const base = k === 'pc' ? 'PC-' : k === 'switch' ? 'Switch-' : k === 'hub' ? 'Hub-' : k === 'server' ? 'Servidor-' : 'Impresora-';
+    let name = base + n,
+      i = n;
+    while (NL.S.devs.some((d) => d.name === name)) name = base + ++i;
+    // busca un hueco libre en una rejilla
+    for (let y = 90; y < H - 60; y += 110)
+      for (let x = 110; x < W - 80; x += 170)
+        if (!NL.S.devs.some((d) => Math.abs(d.x - x) < 140 && Math.abs(d.y - y) < 80)) {
+          const d = addDev(NL.S, k, name, x, y);
+          NL.sel = { k: 'dev', id: d.id };
+          UI.side = 'ficha';
+          return;
+        }
+    toast('No queda sitio en el laboratorio. Mueve o quita algún equipo.', 'e');
+  }
+
+  function mid(a: Dev, b: Dev) {
+    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  }
+  function portPos(d: Dev, o: Dev) {
+    const dx = o.x - d.x,
+      dy = o.y - d.y,
+      L = Math.hypot(dx, dy) || 1;
+    const r = end(d) ? 46 : 58;
+    return { x: d.x + (dx / L) * r, y: d.y + (dy / L) * r * 0.78 };
+  }
+  const tableRows = (id: string) => Object.entries(NL.S.tables[id] || {}).sort((a, b) => a[1].port - b[1].port);
+  const nameByMac = (mac: string) => NL.S.devs.find((d) => d.mac === mac)?.name ?? '?';
+  const tablePos = (d: Dev) => {
+    const rows = Math.max(1, tableRows(d.id).length);
+    const h = 34 + rows * 20;
+    const below = d.y + 30 + h < H - 8;
+    return { x: Math.min(W - 212, Math.max(8, d.x - 102)), y: below ? d.y + 34 : d.y - 34 - h, h };
+  };
+  const tools = [
+    { id: 'sel', label: 'Mover y ver', key: 'M' },
+    { id: 'cable', label: 'Cable', key: 'C' },
+    { id: 'del', label: 'Quitar', key: 'Q' },
+  ] as const;
+</script>
+
+<div class="tb">
+  <div class="seg" role="toolbar" aria-label="Herramientas">
+    {#each tools as t}
+      <button class:on={NL.tool === t.id} data-tool={t.id} onclick={() => { NL.tool = t.id; NL.pick = null; }}>
+        {#if t.id === 'sel'}<svg viewBox="0 0 24 24"><path d="M5 3l13 8-6 1.5L9 19z" /></svg>
+        {:else if t.id === 'cable'}<svg viewBox="0 0 24 24"><path d="M4 18c5 0 4-12 9-12 3 0 3 3 7 3" /><circle cx="4" cy="18" r="2" /><circle cx="20" cy="9" r="2" /></svg>
+        {:else}<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>{/if}
+        {t.label}
+      </button>
+    {/each}
+  </div>
+  {#if UI.mode === 'libre'}
+    <div class="seg add" aria-label="Añadir equipos">
+      <span>Añadir</span>
+      {#each ['pc', 'switch', 'hub', 'server'] as k}
+        <button onclick={() => addKind(k as Kind)} data-add={k}>＋ {KIND_NAME[k as Kind]}</button>
+      {/each}
+    </div>
+  {/if}
+  <span class="hint">
+    {#if NL.tool === 'cable'}{NL.pick ? `Ahora pulsa el otro extremo del cable.` : 'Pulsa el primer equipo del cable.'}
+    {:else if NL.tool === 'del'}Pulsa un cable{UI.mode === 'libre' ? ' o un equipo' : ''} para quitarlo.
+    {:else}Arrastra los equipos para moverlos. Púlsalos para ver su ficha.{/if}
+  </span>
+</div>
+
+<div class="pan">
+<svg bind:this={svg} viewBox="0 0 {W} {H}" class="net" class:cabling={NL.tool === 'cable'} class:deleting={NL.tool === 'del'} onpointermove={moveP} role="application" aria-label="Laboratorio de red">
+  <defs>
+    <filter id="nsh" x="-20%" y="-20%" width="140%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#3c2d14" flood-opacity=".16" /></filter>
+  </defs>
+  <!-- cables -->
+  {#each S.links as l (l.id)}
+    {@const a = getDev(S, l.a.dev)}
+    {@const b = getDev(S, l.b.dev)}
+    {#if a && b}
+      {@const m = mid(a, b)}
+      {@const bad = l.broken && l.seen}
+      <g class="lnk" class:sel={NL.sel?.id === l.id} class:bad role="button" tabindex="-1" data-link={l.id} onclick={() => clickLink(l.id)} onkeydown={() => {}}>
+        <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} class="hit" />
+        <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} class="cb" />
+        {#if bad}<path d="M{m.x - 8} {m.y - 8}l16 16m0-16l-16 16" class="cx" />{/if}
+        {#each [[a, b, l.a.port], [b, a, l.b.port]] as [d, o, p]}
+          {#if !end(d as Dev)}
+            {@const q = portPos(d as Dev, o as Dev)}
+            <circle cx={q.x} cy={q.y} r="9" class="pn" /><text x={q.x} y={q.y + 3.5} class="pnt">{p}</text>
+          {/if}
+        {/each}
+      </g>
+    {/if}
+  {/each}
+
+  <!-- equipos -->
+  {#each S.devs as d (d.id)}
+    {@const w = cardW(d)}
+    {@const h = cardH(d)}
+    {@const mk = MARK.dev[d.id]}
+    <g
+      class="dv {d.kind}"
+      class:sel={NL.sel?.id === d.id}
+      class:pick={NL.pick === d.id}
+      class:ok={mk === 'ok'}
+      class:ign={mk === 'ign'}
+      class:bad={mk === 'bad'}
+      data-dev={d.name}
+      role="button"
+      tabindex="0"
+      aria-label={d.name}
+      onpointerdown={(e) => down(e, d)}
+      onpointerup={() => up(d)}
+      onkeydown={(e) => e.key === 'Enter' && clickDev(d)}
+    >
+      <title>{d.name}{NL.showMac ? ', ' + d.mac : ''}</title>
+      {#if end(d)}
+        <rect x={d.x - w / 2} y={d.y - h / 2} width={w} height={h} rx="11" class="bx" filter="url(#nsh)" />
+        <rect x={d.x - w / 2 + 8} y={d.y - 18} width="36" height="36" rx="8" class="tile" />
+        <g class="gl">{@html glyph(d.kind === 'printer' ? 'printer' : d.kind, d.x - w / 2 + 26, d.y)}</g>
+        <text x={d.x - w / 2 + 52} y={d.y - (NL.showMac ? 6 : 0) + 4} class="dn">{d.name}</text>
+        {#if NL.showMac}<text x={d.x - w / 2 + 52} y={d.y + 13} class="dm">…{d.mac.slice(-5)}</text>{/if}
+      {:else}
+        <rect x={d.x - w / 2} y={d.y - h / 2} width={w} height={h} rx="9" class="sw" filter="url(#nsh)" />
+        {#each Array(8) as _, i}
+          <rect x={d.x - w / 2 + 12 + i * 16} y={d.y - 4} width="11" height="9" rx="2" class="led" class:on={S.links.some((l) => (l.a.dev === d.id && l.a.port === i + 1) || (l.b.dev === d.id && l.b.port === i + 1))} />
+        {/each}
+        <text x={d.x - w / 2 + 12} y={d.y - 10} class="swn">{d.name.toUpperCase()}</text>
+        <text x={d.x + w / 2 - 10} y={d.y + 20} class="swk">{d.kind === 'hub' ? 'HUB' : 'SWITCH'}</text>
+      {/if}
+      {#if mk === 'ok'}<g class="badge">{@html `<circle cx="${d.x + w / 2 - 4}" cy="${d.y - h / 2 + 2}" r="11" fill="#2e9e6a"/><path d="M${d.x + w / 2 - 9} ${d.y - h / 2 + 2}l4 4 6-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>`}</g>{/if}
+      {#if mk === 'ign'}<g class="badge"><rect x={d.x - 38} y={d.y + h / 2 + 4} width="76" height="17" rx="8.5" fill="#8a6a1c" /><text x={d.x} y={d.y + h / 2 + 16} class="igt">la ignora</text></g>{/if}
+    </g>
+  {/each}
+
+  <!-- tablas MAC -->
+  {#if NL.showMac}
+    {#each S.devs.filter((d) => d.kind === 'switch') as d (d.id)}
+      {@const p = tablePos(d)}
+      {@const rows = tableRows(d.id)}
+      <g class="mt" data-table={d.name}>
+        <rect x={p.x} y={p.y} width="204" height={p.h} rx="8" class="mtb" />
+        <text x={p.x + 10} y={p.y + 16} class="mth">TABLA MAC · {d.name}</text>
+        <text x={p.x + 194} y={p.y + 16} class="mth r">PUERTO</text>
+        {#if !rows.length}<text x={p.x + 10} y={p.y + 38} class="mte">vacía: aún no ha aprendido nada</text>{/if}
+        {#each rows as [mac, e], i}
+          <g class:flash={MARK.flash === d.id + '|' + mac}>
+            <rect x={p.x + 4} y={p.y + 24 + i * 20} width="196" height="19" rx="4" class="mtr" />
+            <text x={p.x + 10} y={p.y + 38 + i * 20} class="mtm">{mac.slice(-8)} <tspan class="mtn">{nameByMac(mac)}</tspan></text>
+            <text x={p.x + 194} y={p.y + 38 + i * 20} class="mtm r">{e.port}</text>
+          </g>
+        {/each}
+      </g>
+    {/each}
+  {/if}
+  <g id="pk-net"></g>
+</svg>
+</div>
+
+<div class="cap" aria-live="polite">
+  <span class="n">{CAP.n}</span>
+  <p>{@html CAP.t || (S.devs.length ? 'Usa <b>Pruébalo tú</b> para enviar una trama y ver por dónde viaja.' : 'El laboratorio está vacío. Añade equipos desde la barra de arriba.')}</p>
+</div>
