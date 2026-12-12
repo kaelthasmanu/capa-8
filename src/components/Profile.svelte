@@ -132,3 +132,42 @@
   {/if}
   {#if msg}<span class="msg" role="status">{msg}</span>{/if}
 </div>
+
+<style>
+  .top { display: grid; grid-template-columns: 1.4fr 1fr 0.8fr; gap: 16px; }
+  .card { background: var(--sheet); border: 1.5px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+  .rk { display: flex; gap: 16px; align-items: center; border: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink); }
+  .ring { width: 92px; height: 92px; border-radius: 50%; flex: none; display: grid; place-items: center; background: conic-gradient(var(--l8) var(--p), var(--paper-2) 0); }
+  .ring b { width: 70px; height: 70px; border-radius: 50%; background: var(--sheet); display: grid; place-items: center; font-family: var(--fd); font-size: 34px; }
+  h2 { font-size: 28px; margin: 2px 0; overflow-wrap: break-word; min-width: 0; }
+  h2 small { font-size: 16px; color: var(--mute); font-weight: 500; }
+  .xp b { font-family: var(--fd); font-size: 22px; }
+  .cal { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; margin-top: 8px; }
+  .cal i { aspect-ratio: 1; border-radius: 3px; background: var(--paper-2); }
+  .cal i.on { background: var(--l2); }
+  h3 { font-size: 22px; margin: 32px 0 12px; }
+  h3 small { font-family: var(--fm); font-size: 13px; color: var(--mute); }
+  .ladder { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+  .ladder li { padding: 8px 8px; border-radius: 10px; background: var(--paper-2); display: flex; flex-direction: column; font-size: 13px; }
+  .ladder li b { font-family: var(--fd); font-size: 16px; }
+  .ladder li span { font-family: var(--fm); font-size: 11px; color: var(--mute); }
+  .ladder li.on { background: var(--acc-t); }
+  .ladder li.cur { background: var(--ink); color: var(--paper); }
+  .ladder li.cur span { color: var(--l2); }
+  .small { font-size: 13.5px; }
+  .badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+  .bd { display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 12px; border: 1.5px dashed var(--line-2); opacity: 0.5; filter: grayscale(1); }
+  .bd.got { opacity: 1; filter: none; border-style: solid; border-color: var(--l2); background: var(--key-t); }
+  .bd .ic { font-size: 28px; }
+  .bd b { font-family: var(--fd); }
+  .bd small { font-size: 13px; color: var(--ink-2); }
+  .mods { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+  .md { display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; align-items: center; padding: 12px 16px; border-radius: 10px; background: var(--sheet); border: 1.5px solid var(--line); text-decoration: none; color: var(--ink); }
+  .md .n { grid-row: span 3; font-family: var(--fd); font-weight: 800; font-size: 26px; color: var(--lv); }
+  .md small { font-family: var(--fm); font-size: 11.5px; color: var(--mute); }
+  .ex { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .ex div { padding: 12px 16px; border-radius: 10px; background: var(--sheet); border-top: 4px solid var(--lv); display: flex; flex-direction: column; }
+  .data { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .warn { color: var(--bad); font-weight: 700; }
+  .msg { font-family: var(--fm); font-size: 13px; color: var(--ok-ink); }
+</style>
