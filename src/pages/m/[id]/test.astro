@@ -1,0 +1,25 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ModuleBar from '../../../components/ModuleBar.astro';
+import ModuleTest from '../../../components/ModuleTest.svelte';
+import Gate from '../../../components/Gate.svelte';
+import { MODULES, type ModuleMeta } from '../../../data/curriculum';
+import { CONTENT } from '../../../modules/registry';
+
+export function getStaticPaths() {
+  return MODULES.filter((m) => m.ready).map((m) => ({ params: { id: m.id }, props: { m } }));
+}
+const { m } = Astro.props as { m: ModuleMeta };
+const quiz = CONTENT[m.id].quiz;
+---
+<Base title={`Test · ${m.title}`}>
+  <ModuleBar m={m} mode="test" />
+  <div class="wrap">
+    <section class="sheet tape box">
+      <h1>Test del módulo {m.n}</h1>
+      <p class="lead">Preguntas de elegir, de marcar varias y de ordenar. Al aprobar (70 %) el módulo queda completado y se desbloquean los que dependen de él.</p>
+      <ModuleTest client:load mod={m.id} questions={quiz} />
+    </section>
+  </div>
+  <Gate client:load id={m.id} />
+</Base>
