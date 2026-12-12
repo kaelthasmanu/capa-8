@@ -1,5 +1,6 @@
 // Contenido de los módulos que ya existen (lo usan las páginas estáticas).
 import type { ConceptSet, QuizQ } from './types';
+import { CONCEPTS as redC } from './red/concepts';
 
 export interface ModuleContent {
   concepts: ConceptSet;
@@ -10,6 +11,7 @@ export interface ModuleContent {
 const pick = (a: { id: string; title: string; lvl?: string }[]) => a.map(({ id, title, lvl }) => ({ id, title, lvl: lvl || '' }));
 
 export const CONTENT: Record<string, ModuleContent> = {
+  'que-es-una-red': { concepts: redC, quiz: [], lessons: [], challenges: [] },
 };
 
 export const totalsOf = (id: string) => {
