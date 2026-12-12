@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { newState, addDev, connect, reaches, allConnected } from '../src/engine/net';
+import { newState, addDev, connect, send, BCAST, reaches, allConnected, tick, disconnect } from '../src/engine/net';
 
 function office(kind: 'hub' | 'switch' = 'switch') {
   const s = newState();
@@ -30,5 +30,43 @@ describe('cables', () => {
     s.links.find((l) => l.a.dev === 'c' || l.b.dev === 'c')!.broken = true;
     expect(reaches(s, a.id, c.id)).toBe(false);
     expect(allConnected(s)).toBe(false);
+  });
+});
+
+describe('switch', () => {
+  it('inunda la primera trama, aprende y luego reenvía solo al destino', () => {
+    const { s, a, b, c, sw } = office();
+    const t1 = send(s, a.id, b.mac);
+    expect(t1.flooded).toBe(true);
+    expect(t1.got).toEqual(['b']);
+    expect(t1.heard).toEqual(['c']);
+    expect(s.tables[sw.id][a.mac].port).toBe(1);
+    const t2 = send(s, b.id, a.mac);
+    expect(t2.flooded).toBe(false);
+    expect(t2.heard).toEqual([]);
+    const t3 = send(s, a.id, b.mac);
+    expect(t3.flooded).toBe(false);
+    expect(t3.got).toEqual(['b']);
+    expect(t3.heard).toEqual([]);
+    void c;
+  });
+  it('el broadcast llega a todos', () => {
+    const { s, a } = office();
+    const t = send(s, a.id, BCAST);
+    expect(t.got.sort()).toEqual(['b', 'c']);
+  });
+  it('el aging vacía la tabla', () => {
+    const { s, a, b, sw } = office();
+    send(s, a.id, b.mac);
+    tick(s, 299);
+    expect(Object.keys(s.tables[sw.id]).length).toBe(1);
+    tick(s, 1);
+    expect(Object.keys(s.tables[sw.id]).length).toBe(0);
+  });
+  it('desconectar un cable borra lo aprendido en ese puerto', () => {
+    const { s, a, b, sw } = office();
+    send(s, a.id, b.mac);
+    disconnect(s, s.links[0].id);
+    expect(s.tables[sw.id][a.mac]).toBeUndefined();
   });
 });
