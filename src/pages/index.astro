@@ -91,3 +91,44 @@ const L = [
     </div>
   </section>
 </Base>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 32px; align-items: center; padding-top: clamp(32px, 6vw, 72px); }
+  h1 { font-size: clamp(40px, 6.2vw, 76px); line-height: 1; margin: 8px 0 16px; letter-spacing: -0.02em; }
+  .lead { font-size: 20px; color: var(--ink-2); max-width: 34em; }
+  .cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .big { font-size: 18px; padding: 12px 24px; }
+  .note { margin-top: 16px; font-size: 26px; }
+  .art svg { width: 100%; height: auto; }
+  .pkt { filter: drop-shadow(0 3px 3px var(--shade)); }
+  h2 { font-size: clamp(28px, 3.6vw, 40px); margin: 0 0 16px; }
+  .how { margin-top: 72px; }
+  .modes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; counter-reset: x; }
+  .modes li { background: var(--sheet); border: 1.5px solid var(--line); border-radius: 12px; padding: 16px; position: relative; }
+  .modes .n { font-family: var(--fh); font-size: 40px; line-height: 0.8; color: var(--acc); }
+  .modes b { display: block; font-family: var(--fd); font-size: 20px; margin: 8px 0 4px; }
+  .modes p { margin: 0; font-size: 15px; color: var(--ink-2); }
+  .lvls { margin-top: 72px; }
+  .lg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .lv { display: flex; flex-direction: column; padding: 24px; text-decoration: none; color: var(--ink); border-top: 6px solid var(--lv); transition: transform 0.15s; }
+  .lv:hover { transform: translateY(-3px); }
+  .ln { font-family: var(--fd); font-weight: 800; font-size: 54px; line-height: 0.9; color: var(--lv); }
+  .lv h3 { font-size: 26px; margin: 8px 0; }
+  .lv .rg { font-family: var(--fm); font-size: 13px; color: var(--lv-ink); }
+  .lv h3 small { font-family: var(--fm); font-size: 13px; color: var(--lv-ink); font-weight: 500; }
+  .lv p { color: var(--ink-2); font-size: 15.5px; }
+  .lv ul { padding-left: 1.1em; margin: 4px 0 16px; font-size: 15px; color: var(--mute); flex: 1; }
+  .lv li.ok { color: var(--ink); font-weight: 700; }
+  .lv li.ok::after { content: ' · listo'; font-family: var(--fh); color: var(--ok); font-size: 18px; font-weight: 600; }
+  .go { font-family: var(--fd); font-weight: 700; color: var(--lv-ink); }
+  .peek { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 32px; align-items: center; margin-top: 80px; }
+  .peek.rev .txt { order: 2; }
+  .peek p { font-size: 18px; color: var(--ink-2); }
+  .fig { padding: 16px; margin: 0; }
+  .fig :global(svg) { width: 100%; height: auto; display: block; }
+  .fig figcaption { font-size: 22px; margin-top: 8px; }
+  .final { margin-top: 80px; padding: 32px; text-align: center; }
+  .final p { max-width: 40em; margin: 0 auto; font-size: 18px; color: var(--ink-2); }
+  .final .cta { justify-content: center; }
+  @media (prefers-reduced-motion: reduce) { .pkt { display: none; } }
+</style>
