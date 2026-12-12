@@ -121,3 +121,24 @@ button { font: inherit; color: inherit; }
 .hand { font-family: var(--fh); font-weight: 600; font-size: 1.35em; color: var(--acc-d); line-height: 1; }
 .kicker { font-family: var(--fb); font-size: 14px; color: var(--mute); }
 .mut { color: var(--mute); }
+
+/* hoja de cuaderno */
+.sheet {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+}
+.tape { position: relative; }
+.tape::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 92px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: var(--hl);
+  border-left: 1px dashed var(--shade-soft);
+  border-right: 1px dashed var(--shade-soft);
+}
