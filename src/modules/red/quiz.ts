@@ -8,4 +8,7 @@ export const QUIZ: QuizQ[] = [
   { q: 'En una red en estrella se rompe el cable de un PC. ¿Qué pasa?', opts: ['Se cae toda la red', 'Solo ese PC se queda sin red', 'El switch se reinicia'], a: 1, why: 'En estrella cada equipo tiene su propio cable: si se rompe, solo afecta a ese equipo.' },
   { kind: 'order', q: 'Ordena de la red más pequeña a la más grande.', opts: ['LAN de un aula', 'Red del campus', 'WAN entre sedes de distintas ciudades', 'Internet'], why: 'LAN dentro de un sitio, campus que une edificios, WAN entre ciudades e Internet, la red de redes.' },
   { q: '¿Qué aparato une redes distintas usando direcciones IP?', opts: ['El hub', 'El switch', 'El router'], a: 2, why: 'El router trabaja con IP y une redes distintas; el switch une equipos de la misma red con MAC.' },
+  { q: 'Tu PC comparte una carpeta con el resto del laboratorio. En ese momento tu PC es…', opts: ['Un cliente', 'Un servidor', 'Un switch'], a: 1, why: 'Ser servidor es un papel: el que ofrece el recurso. Aunque sea un PC normal.' },
+  { q: 'Una conexión de 100 Mbps, ¿a cuánto descarga como máximo?', opts: ['A 100 MB/s', 'A unos 12 MB/s', 'A 1 GB/s'], a: 1, why: '100 megabits entre 8 bits por byte son unos 12,5 megabytes por segundo.' },
+  { q: 'Dos switches están unidos con dos cables a la vez y no hay STP. ¿Qué ocurre?', opts: ['Van el doble de rápido', 'Se forma un bucle y la red se satura', 'Uno de los cables se apaga solo'], a: 1, why: 'Sin Spanning Tree, los broadcast dan vueltas sin fin por el bucle y saturan la red.' },
 ];
