@@ -1,6 +1,6 @@
 // Módulo 1 · ¿Qué es una red? — fichas de concepto con diagramas.
 import type { ConceptSet } from '../types';
-import { G, INK, MUTE, FONT, ACC, LAYER } from '../../kit/diagram';
+import { G, INK, MUTE, FONT, ACC, LAYER, SHEET } from '../../kit/diagram';
 
 const ORA = '#e08a12';
 const cable = (pts: [number, number][], o: { d?: boolean | string; c?: string } = {}) => G.w(pts, o.c || ORA, { sw: 3.5, d: o.d });
@@ -33,6 +33,17 @@ const DG: Record<string, () => string> = {
       G.t(560, 60, 'WAN / INTERNET', { f: FONT.d, s: 15, w: 800, c: LAYER[7] }) + G.t(560, 76, 'ciudades y países', { s: 11, c: MUTE }) +
       `<g fill="none" stroke="${LAYER[7]}" stroke-width="2.2"><path d="M520 175h70a22 22 0 0 0 0-44 30 30 0 0 0-56-8 22 22 0 0 0-14 52z" fill="#f3ecfc"/></g>` +
       G.w([[400, 156], [520, 160]], LAYER[7], { sw: 2, d: '6 4' }) + G.t(555, 160, 'otras redes', { s: 11.5, c: LAYER[7], w: 700 }));
+  },
+  topologias: () => {
+    const pan = (ox: number, title: string, body: string, note: string) => G.panel(ox, 10, 150, 210) + G.title(ox + 75, 34, title) + body + G.t(ox + 75, 205, note, { s: 11.5, c: MUTE });
+    const n = (x: number, y: number) => `<circle cx="${x}" cy="${y}" r="10" fill="${SHEET}" stroke="${INK}" stroke-width="2"/>`;
+    const l = (a: [number, number], b: [number, number]) => G.w([a, b], ORA, { sw: 2.5 });
+    const star = (() => { const c: [number, number] = [235, 115]; const ps: [number, number][] = [[195, 70], [275, 70], [195, 160], [275, 160], [235, 60]]; return ps.map((p) => l(c, p)).join('') + ps.map((p) => n(...p)).join('') + `<rect x="219" y="106" width="32" height="18" rx="4" fill="#262c38"/>`; })();
+    const bus = l([25, 115], [145, 115]) + [40, 75, 110, 135].map((x, i) => l([x, 115], [x, i % 2 ? 150 : 80]) + n(x, i % 2 ? 150 : 80)).join('');
+    const ring = (() => { const ps: [number, number][] = [[395, 65], [440, 95], [430, 150], [360, 150], [350, 95]]; return ps.map((p, i) => l(p, ps[(i + 1) % ps.length])).join('') + ps.map((p) => n(...p)).join(''); })();
+    const mesh = (() => { const ps: [number, number][] = [[520, 70], [590, 70], [600, 140], [510, 150], [555, 105]]; let s = ''; for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) s += l(ps[i], ps[j]); return s + ps.map((p) => n(...p)).join(''); })();
+    return G.svg(230, 'Topologías en bus, estrella, anillo y malla',
+      pan(5, 'BUS', bus, 'un cable compartido') + pan(165, 'ESTRELLA', star, 'todos al centro') + pan(325, 'ANILLO', ring, 'cada uno al siguiente') + pan(485, 'MALLA', mesh, 'muchos caminos'));
   },
 };
 
@@ -70,6 +81,16 @@ export const CONCEPTS: ConceptSet = {
       k: ['LAN: local, rápida, tuya.', 'WAN: une sitios lejanos.', 'Internet: la red de redes.'],
       net: 'Cada edificio de la universidad tiene su LAN; todas juntas forman la red del campus, que sale a Internet a través del firewall (OPNsense).',
       rel: ['campus', 'dispositivos'], dg: DG.tipos,
+    },
+    {
+      id: 'topologias', sec: 1, t: 'Topologías', s: 'La topología es la forma en que están conectados los equipos.',
+      cap: 'Cuatro formas clásicas. Hoy casi todo es estrella, y entre switches a veces malla.',
+      b: `<p>La <b>topología física</b> es el dibujo de los cables:</p>
+      <ul><li><b>Bus</b>: todos colgados de un mismo cable. Era la de las primeras redes Ethernet. Si el cable se corta, cae todo.</li><li><b>Estrella</b>: cada equipo con su cable hasta un aparato central (el switch). Si un cable falla, solo cae ese equipo. Es la topología de casi todas las redes de hoy.</li><li><b>Anillo</b>: cada equipo unido al siguiente hasta cerrar el círculo.</li><li><b>Malla</b>: muchos caminos entre los nodos. Muy resistente a fallos, pero cara. Se usa entre routers y en el núcleo de redes grandes.</li></ul>
+      <p>Una red real mezcla varias: estrellas en cada planta, unidas a un núcleo con enlaces redundantes.</p>`,
+      k: ['Estrella: lo normal hoy (un switch en el centro).', 'Más caminos = más resistencia a fallos, pero cuidado con los bucles.', 'Las redes grandes combinan topologías.'],
+      err: 'Añadir cables «de reserva» entre switches sin activar STP: se forma un bucle y la red se cae. Lo verás en el nivel intermedio.',
+      rel: ['dispositivos', 'campus'], les: 1, dg: DG.topologias,
     },
   ],
 };
