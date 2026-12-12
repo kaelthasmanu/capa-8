@@ -151,3 +151,47 @@
     </ol>
   {/if}
 </div>
+
+<style>
+  .quiz { max-width: 760px; }
+  .intro p { font-size: 18px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+  .prog { font-size: 15px; color: var(--mute); }
+  .dots { display: flex; gap: 4px; flex-wrap: wrap; }
+  .dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--paper-3); }
+  .dots i.on { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .dots i.ok { background: var(--ok); }
+  .dots i.ko { background: var(--bad); }
+  .qt { font-size: 25px; margin: 8px 0 16px; line-height: 1.3; }
+  .fig { margin: 0 0 16px; }
+  .hint { color: var(--mute); font-size: 15px; margin-top: -8px; }
+  .opts { display: grid; gap: 8px; margin-bottom: 16px; }
+  .op { display: flex; gap: 12px; align-items: center; text-align: left; padding: 12px 16px; border-radius: 10px; border: 1.5px solid var(--line-2); background: var(--sheet); cursor: pointer; font-size: 17px; }
+  .op:hover:not(:disabled) { border-color: var(--ink); }
+  .op .l { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--paper-2); font-family: var(--fd); font-weight: 800; font-size: 14px; }
+  .op .l.box { border-radius: 6px; background: var(--sheet); border: 1.5px solid var(--ink-2); }
+  .op .l.box svg { width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .op.sel { border-color: var(--ink); box-shadow: 0 2px 0 var(--ink); }
+  .op.right { border-color: var(--ok); background: var(--ok-t); }
+  .op.wrong { border-color: var(--bad); background: var(--bad-t); }
+  .op:disabled { cursor: default; color: var(--ink); }
+  .ord { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 8px; counter-reset: o; }
+  .ord li { counter-increment: o; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--line-2); background: var(--sheet); font-size: 17px; }
+  .ord li::before { content: counter(o); width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--paper-2); display: grid; place-items: center; font-family: var(--fd); font-weight: 800; font-size: 13px; }
+  .ord li span { flex: 1; }
+  .ord li.ok { border-color: var(--ok); background: var(--ok-t); }
+  .ord li.ko { border-color: var(--bad); background: var(--bad-t); }
+  .ord button { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--sheet); cursor: pointer; }
+  .why { padding: 12px 16px; border-radius: 10px; background: var(--bad-t); font-size: 16px; }
+  .why.g { background: var(--ok-t); }
+  .res { display: flex; gap: 24px; align-items: center; padding: 24px; border-radius: 12px; background: var(--bad-t); border: 1.5px solid var(--bad-line); }
+  .res.pass { background: var(--ok-t); border-color: var(--ok); }
+  .big { font-family: var(--fd); font-weight: 800; font-size: 72px; line-height: 1; }
+  .big small { font-size: 30px; }
+  .res h3 { font-size: 26px; margin: 0; }
+  .rv { margin-top: 24px; }
+  .review { padding-left: 0; list-style: none; display: grid; gap: 8px; }
+  .review li { padding: 8px 12px; border-radius: 8px; background: var(--bad-t); font-size: 15px; }
+  .review li.ok { background: var(--ok-t); }
+  .review small { display: block; color: var(--ink-2); font-size: 14px; margin-top: 2px; }
+</style>
