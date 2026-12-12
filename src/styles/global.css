@@ -196,3 +196,6 @@ button { font: inherit; color: inherit; }
 .lv-intermedio { --lv: var(--lv-intermedio); --lv-ink: var(--lv-intermedio-ink); }
 .lv-avanzado { --lv: var(--lv-avanzado); --lv-ink: var(--lv-avanzado-ink); }
 .chip.lv { border-color: var(--lv); color: var(--lv-ink); font-weight: 600; }
+
+.bar { height: 8px; border-radius: 99px; background: var(--paper-2); overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--lv, var(--acc)); border-radius: inherit; }
