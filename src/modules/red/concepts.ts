@@ -22,6 +22,18 @@ const DG: Record<string, () => string> = {
       G.w([[300, 160], [450, 160]], '#d6336c', { sw: 2.5 }) + G.w([[300, 160], [450, 160]], '#ffd6e4', { sw: 1, d: '3 4' }) + G.t(470, 157, 'fibra óptica', { a: 'start', f: FONT.d, s: 14, w: 700, c: INK }) + G.t(470, 173, 'pulsos de luz, largas distancias', { a: 'start', s: 11.5, c: MUTE }) +
       [0, 1, 2].map((i) => `<path d="M${330 + i * 22} 212a${14 + i * 8} ${14 + i * 8} 0 0 1 0 28" fill="none" stroke="${ACC}" stroke-width="2.2" stroke-linecap="round" opacity="${1 - i * 0.25}"/>`).join('') +
       `<circle cx="318" cy="226" r="5" fill="${ACC}"/>` + G.t(470, 223, 'radio (Wi-Fi)', { a: 'start', f: FONT.d, s: 14, w: 700, c: INK }) + G.t(470, 239, 'ondas por el aire', { a: 'start', s: 11.5, c: MUTE })),
+  tipos: () => {
+    const ring = (cx: number, cy: number, rx: number, ry: number, c: string) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="6 5"/>`;
+    return G.svg(300, 'LAN, red de campus, WAN e Internet',
+      ring(320, 160, 305, 135, LAYER[7]) + ring(250, 165, 215, 105, LAYER[4]) + ring(190, 170, 120, 72, LAYER[3]) +
+      G.mini(150, 165, LAYER[3]) + G.mini(205, 190, LAYER[3]) + `<rect x="170" y="140" width="44" height="12" rx="3" fill="#262c38"/>` +
+      G.t(190, 225, 'LAN', { f: FONT.d, s: 15, w: 800, c: LAYER[3] }) + G.t(190, 241, 'un aula, una oficina', { s: 11, c: MUTE }) +
+      `<rect x="360" y="150" width="40" height="12" rx="3" fill="#262c38"/>` + G.w([[214, 146], [360, 156]], '#d6336c', { sw: 2 }) +
+      G.t(390, 110, 'CAMPUS', { f: FONT.d, s: 15, w: 800, c: LAYER[4] }) + G.t(390, 126, 'edificios unidos por fibra', { s: 11, c: MUTE }) +
+      G.t(560, 60, 'WAN / INTERNET', { f: FONT.d, s: 15, w: 800, c: LAYER[7] }) + G.t(560, 76, 'ciudades y países', { s: 11, c: MUTE }) +
+      `<g fill="none" stroke="${LAYER[7]}" stroke-width="2.2"><path d="M520 175h70a22 22 0 0 0 0-44 30 30 0 0 0-56-8 22 22 0 0 0-14 52z" fill="#f3ecfc"/></g>` +
+      G.w([[400, 156], [520, 160]], LAYER[7], { sw: 2, d: '6 4' }) + G.t(555, 160, 'otras redes', { s: 11.5, c: LAYER[7], w: 700 }));
+  },
 };
 
 
@@ -48,6 +60,16 @@ export const CONCEPTS: ConceptSet = {
       net: 'Entre los edificios del campus hay <b>fibra</b>; dentro de cada edificio, <b>cobre</b> hasta las mesas y <b>Wi-Fi</b> en pasillos y aulas.',
       err: 'Pensar que el Wi-Fi es «otra red». Es solo otro medio: el punto de acceso conecta a los equipos inalámbricos con la misma red cableada.',
       rel: ['red', 'dispositivos', 'campus'], les: 0, dg: DG.nodos,
+    },
+    {
+      id: 'tipos', sec: 0, t: 'LAN, campus, WAN e Internet', s: 'Las redes se clasifican por su tamaño: desde una sala hasta el planeta entero.',
+      cap: 'Cada red más grande contiene a las más pequeñas.',
+      b: `<p>Según lo que abarcan, se habla de:</p>
+      <ul><li><b>LAN</b> (red de área local): una sala, una oficina, un piso. Equipos cerca, unidos por switches. Rápida y bajo tu control.</li><li><b>Red de campus</b> (a veces <b>MAN</b> si cubre una ciudad): varias LAN de distintos edificios unidas, normalmente por fibra.</li><li><b>WAN</b> (red de área amplia): une sedes en ciudades o países distintos, casi siempre con enlaces que alquilas a un proveedor.</li><li><b>Internet</b>: la red de redes. Miles de proveedores conectados entre sí con reglas comunes.</li></ul>
+      <p>La frontera entre tu red y el resto suele ser un <b>router</b> o un <b>firewall</b>: es la puerta por la que el tráfico sale a otras redes.</p>`,
+      k: ['LAN: local, rápida, tuya.', 'WAN: une sitios lejanos.', 'Internet: la red de redes.'],
+      net: 'Cada edificio de la universidad tiene su LAN; todas juntas forman la red del campus, que sale a Internet a través del firewall (OPNsense).',
+      rel: ['campus', 'dispositivos'], dg: DG.tipos,
     },
   ],
 };
