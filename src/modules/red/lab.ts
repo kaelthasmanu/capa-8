@@ -1,7 +1,7 @@
 // Módulo 1 · ¿Qué es una red? — lecciones, retos y escenarios del laboratorio.
 import type { Lesson, Challenge, Preset } from '../types';
 import { NL, nev, scene, linked, everDelivered, lastSend, nLinks, sentAny } from '../../labs/net/store.svelte';
-import { allConnected } from '../../engine/net';
+import { allConnected, hasLoop } from '../../engine/net';
 
 const sent = (a: string, b: string, f: (h: NonNullable<ReturnType<typeof lastSend>>) => boolean) =>
   NL.hist.some((h) => h.src === a && h.to === b && f(h));
@@ -105,6 +105,23 @@ export const CHALLENGES: Challenge[] = [
         [['PC-E', 'Switch-2']],
       ),
     checks: [['Todos los equipos se ven entre sí', () => allConnected(NL.S)], ['No queda ningún cable roto', () => NL.S.links.every((l) => !l.broken)], ['Sigue habiendo 6 cables', () => nLinks() === 6]],
+  },
+  {
+    id: 'rc3', lvl: 'INTERMEDIO', title: 'Une dos edificios', th: 'build',
+    brief: '<p>Dos edificios tienen su switch con dos PC cada uno. En el centro de datos está <b>SW-Núcleo</b>.</p><ul><li>Une los dos edificios <b>a través de SW-Núcleo</b> (no directamente entre ellos).</li><li>Todos los PC deben verse.</li><li>No debe haber <b>ningún bucle</b>.</li></ul>',
+    hints: ['Cada edificio lleva un cable al núcleo.', 'Si unes también los dos edificios directamente, cierras un círculo: eso es un bucle.'],
+    setup: () =>
+      scene(
+        [['switch', 'SW-EdifA', 200, 300], ['pc', 'PC-A1', 110, 120], ['pc', 'PC-A2', 110, 480], ['switch', 'SW-Núcleo', 500, 140], ['switch', 'SW-EdifB', 800, 300], ['pc', 'PC-B1', 890, 120], ['pc', 'PC-B2', 890, 480]],
+        [['PC-A1', 'SW-EdifA'], ['PC-A2', 'SW-EdifA'], ['PC-B1', 'SW-EdifB'], ['PC-B2', 'SW-EdifB']],
+      ),
+    checks: [
+      ['SW-EdifA está conectado a SW-Núcleo', () => linked('SW-EdifA', 'SW-Núcleo')],
+      ['SW-EdifB está conectado a SW-Núcleo', () => linked('SW-EdifB', 'SW-Núcleo')],
+      ['Los edificios no están unidos directamente', () => !linked('SW-EdifA', 'SW-EdifB')],
+      ['No hay bucles', () => !hasLoop(NL.S)],
+      ['Todos los PC se ven entre sí', () => allConnected(NL.S)],
+    ],
   },
 ];
 
