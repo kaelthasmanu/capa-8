@@ -46,4 +46,5 @@
   .per li { display: grid; grid-template-columns: 100px 1fr 40px; gap: 8px; align-items: center; font-family: var(--fm); font-size: 13px; }
   .per b { font-family: var(--fd); font-size: 15px; }
   .bt { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bt .btn { min-width: 0; white-space: normal; text-align: center; }
 </style>

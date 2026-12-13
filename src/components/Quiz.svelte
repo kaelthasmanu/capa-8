@@ -186,6 +186,7 @@
   .why.g { background: var(--ok-t); }
   .res { display: flex; gap: 24px; align-items: center; padding: 24px; border-radius: 12px; background: var(--bad-t); border: 1.5px solid var(--bad-line); }
   .res.pass { background: var(--ok-t); border-color: var(--ok); }
+  .res > div:last-child { min-width: 0; flex: 1; }
   .big { font-family: var(--fd); font-weight: 800; font-size: 72px; line-height: 1; }
   .big small { font-size: 30px; }
   .res h3 { font-size: 26px; margin: 0; }
@@ -194,4 +195,9 @@
   .review li { padding: 8px 12px; border-radius: 8px; background: var(--bad-t); font-size: 15px; }
   .review li.ok { background: var(--ok-t); }
   .review small { display: block; color: var(--ink-2); font-size: 14px; margin-top: 2px; }
+  .warning { padding: 14px 16px; border-radius: 10px; background: var(--bad-t); border: 1.5px solid var(--bad-line); }
+  @media (max-width: 40rem) {
+    .res { flex-direction: column; align-items: stretch; gap: 16px; padding: 16px; }
+    .big { text-align: center; }
+  }
 </style>
