@@ -216,3 +216,6 @@ svg.dg { width: 100%; height: auto; display: block; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* campos de formulario sin estilo propio: borde con contraste 3:1 sobre cualquier hoja */
+select:not([class]) { font: inherit; font-size: 15px; color: var(--ink); padding: 4px 8px; border-radius: 8px; border: 1.5px solid var(--field); background: var(--sheet); }
