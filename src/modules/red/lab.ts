@@ -1,6 +1,7 @@
 // Módulo 1 · ¿Qué es una red? — lecciones, retos y escenarios del laboratorio.
 import type { Lesson, Challenge, Preset } from '../types';
-import { NL, nev, scene, linked, everDelivered, lastSend } from '../../labs/net/store.svelte';
+import { NL, nev, scene, linked, everDelivered, lastSend, nLinks, sentAny } from '../../labs/net/store.svelte';
+import { allConnected } from '../../engine/net';
 
 const sent = (a: string, b: string, f: (h: NonNullable<ReturnType<typeof lastSend>>) => boolean) =>
   NL.hist.some((h) => h.src === a && h.to === b && f(h));
@@ -86,6 +87,13 @@ export const LESSONS: Lesson[] = [
 ];
 
 export const CHALLENGES: Challenge[] = [
+  {
+    id: 'rc1', lvl: 'BÁSICO', title: 'Cuatro equipos, mínimo de cables', th: 'star',
+    brief: '<p>Tienes cuatro PC y un switch, todo desconectado.</p><ul><li>Haz que <b>los cuatro se vean entre sí</b>.</li><li>Usa <b>el menor número de cables</b> posible.</li><li>Comprueba con al menos un envío.</li></ul>',
+    hints: ['Cada PC tiene un solo puerto: no puedes encadenarlos.', 'Lleva un cable de cada PC al switch. ¿Cuántos son?'],
+    setup: () => scene([['pc', 'PC-1', 180, 130], ['pc', 'PC-2', 820, 130], ['pc', 'PC-3', 180, 460], ['pc', 'PC-4', 820, 460], ['switch', 'Switch-1', 500, 300]]),
+    checks: [['Los cuatro PC se ven entre sí', () => allConnected(NL.S)], ['Usaste exactamente 4 cables', () => nLinks() === 4], ['Has hecho al menos un envío de prueba', () => sentAny()]],
+  },
 ];
 
 export const PRESETS: Preset[] = [
