@@ -127,4 +127,5 @@ export const CHALLENGES: Challenge[] = [
 
 export const PRESETS: Preset[] = [
   { id: 'oficina', title: 'Oficina pequeña', th: 'star', desc: 'Un switch con cuatro PC y un servidor. Prueba a quitar y poner cables, o a romper la red y arreglarla.', make: () => office() },
+  { id: 'blanco', title: 'En blanco', th: 'cable', desc: 'Dos PC sueltos. Añade equipos desde la barra de arriba y monta tu propia red.', make: two },
 ];
