@@ -649,4 +649,53 @@
   :global(g.coach), :global(rect.coach) { outline: none !important; filter: drop-shadow(0 0 6px var(--l2)); }
   @keyframes coach { 50% { outline-color: var(--l2); } }
 
+  @media (max-width: 1100px) {
+    .lab-app { grid-template-columns: minmax(0, 1fr) 360px; }
+    .modes a { padding: 4px 8px; font-size: 13.5px; }
+    .lt :global(.hud) { display: none; }
+  }
+  /* pantallas estrechas: la guía primero y entera, el laboratorio debajo y el paso actual siempre a mano */
+  @media (max-width: 60rem) {
+    .lab-app { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: 'top' 'guide' 'stage' 'con' 'car' 'now'; }
+    .lt { flex-wrap: wrap; padding: 8px 12px; gap: 8px; }
+    .modes { order: 3; width: 100%; overflow-x: auto; margin: 0; }
+    .modes a { white-space: nowrap; }
+    .side { display: contents; }
+    .sp { grid-area: guide; }
+    .side-body { overflow: visible; padding: 16px 16px 20px; }
+    .con { grid-area: con; }
+    #bigBtn { display: none; }
+    .stage { min-height: 0; }
+    .view { flex: none; }
+    .vtabs { overflow-x: auto; }
+    .vtabs button { flex: none; white-space: nowrap; }
+    .modes { justify-content: space-between; }
+    .car { flex-direction: column; align-items: stretch; gap: 4px; padding-bottom: 8px; }
+    .car-l { writing-mode: horizontal-tb; transform: none; font-size: 14px; padding-left: 4px; }
+    .now {
+      grid-area: now; position: sticky; bottom: 0; z-index: 30;
+      display: flex; align-items: center; gap: 8px;
+      margin: 0 -8px -8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      background: var(--sheet); border-top: 1px solid var(--line); box-shadow: var(--shadow-lg);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+    }
+    /* la barra solo se aparta cuando hay script; sin él se queda visible */
+    :global { .js .lab-app .now.away { transform: translateY(110%); opacity: 0; pointer-events: none; } }
+    .nt { flex: 1; min-width: 0; margin: 0; font-size: 15px; line-height: 1.35; }
+    .nt small { display: block; font-size: 13px; color: var(--mute); }
+    .nt p { margin: 0; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .now :global(.btn) { flex: none; white-space: nowrap; }
+    .toasts { bottom: 128px; }
+  }
+  @media (max-width: 60rem) and (prefers-reduced-motion: reduce) { .now { transition: none; } }
+  @media (max-width: 40rem) {
+    .zbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px 4px 12px; border-bottom: 1px solid var(--line); background: var(--sheet-2); font-size: 14px; color: var(--mute); }
+    .zseg { display: flex; gap: 2px; background: var(--paper-2); border-radius: 999px; padding: 4px; }
+    .zseg button { border: 0; background: none; padding: 4px 12px; border-radius: 999px; font: inherit; font-family: var(--fd); font-weight: 700; font-size: 14px; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+    .zseg button.on { background: var(--ink); color: var(--paper); }
+    .view.fit :global(.pan > svg) { min-width: 0 !important; }
+    .vtabs { gap: 0; padding: 4px 4px 0; }
+    .vtabs button { padding: 8px 8px; font-size: 14px; }
+    .vtabs button :global(svg) { display: none; }
+  }
 </style>
