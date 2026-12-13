@@ -17,5 +17,6 @@ const { title } = Astro.props;
 </html>
 <style is:global>
   body.labpage { overflow: clip; }
+  @media (max-width: 60rem) { body.labpage { overflow: visible; overflow-x: clip; } }
   .lab-loading { height: 100vh; display: grid; place-items: center; font-family: var(--fd); color: var(--mute); }
 </style>
