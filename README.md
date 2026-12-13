@@ -19,3 +19,12 @@ pnpm preview
 - `src/labs/net/`: escenario, ficha y consola del laboratorio de red.
 - `src/modules/<id>/`: `concepts.ts`, `lab.ts` (lecciones, retos y escenarios), `quiz.ts`, `Lab.svelte`.
 - `src/progress/store.svelte.ts`: XP, rangos, insignias, prerrequisitos, ubicación y exámenes.
+
+## Añadir un módulo
+
+1. Crea `src/modules/<id>/` con `concepts.ts`, `quiz.ts`, `lab.ts` y `Lab.svelte` (copia `src/modules/red/`).
+2. Regístralo en `src/modules/registry.ts`.
+3. Añade su `Lab` en `src/pages/m/[id]/[mode].astro`.
+4. Pon `ready: true` en `curriculum.ts`.
+
+Una lección o un reto puede abrir otra vista del laboratorio con `view: '<id>'`. Las condiciones de los pasos deben apoyarse en eventos ya ocurridos (`nev`, `lab.note`) y no en el estado de la interfaz en ese instante.
