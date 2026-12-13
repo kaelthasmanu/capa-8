@@ -7,4 +7,6 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [svelte()],
   devToolbar: { enabled: false },
+  // permite abrir `astro dev` y `astro preview` a través de un túnel de ngrok
+  server: { allowedHosts: ['.ngrok-free.app', '.ngrok.app', '.ngrok.io'] },
 });
