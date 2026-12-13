@@ -81,4 +81,6 @@
   .md small { font-family: var(--fm); font-size: 11.5px; color: var(--mute); margin-top: 8px; }
   .md.ok { border-color: var(--ok); background: linear-gradient(var(--ok-t), var(--sheet) 60%); }
   .md.ok small { color: var(--ok-ink); }
+  @media (max-width: 980px) { .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .modes { grid-template-columns: 1fr; } }
 </style>
