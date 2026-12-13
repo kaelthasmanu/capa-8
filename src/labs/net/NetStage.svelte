@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { pan } from '../../kit/pan';
   import { NL, nev } from './store.svelte';
   import { CAP, MARK } from './run.svelte';
   import { UI, toast } from '../shell/ui.svelte';
@@ -158,7 +159,7 @@
   </span>
 </div>
 
-<div class="pan">
+<div class="pan" use:pan={'#pk-net > *|.coach'}>
 <svg bind:this={svg} viewBox="0 0 {W} {H}" class="net" class:cabling={NL.tool === 'cable'} class:deleting={NL.tool === 'del'} onpointermove={moveP} role="application" aria-label="Laboratorio de red">
   <defs>
     <filter id="nsh" x="-20%" y="-20%" width="140%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#3c2d14" flood-opacity=".16" /></filter>
@@ -313,4 +314,10 @@
   .cap .n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-family: var(--fd); font-weight: 800; font-size: 14px; }
   .cap p { margin: 0; font-size: 15.5px; line-height: 1.45; color: var(--ink-2); }
   .pan { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  @media (max-width: 40rem) {
+    .pan { flex: none; overflow-x: auto; overscroll-behavior-x: contain; }
+    .pan > svg.net { flex: none; min-width: 760px; height: auto; aspect-ratio: 1000 / 560; }
+    .pan > svg.net { touch-action: pan-x pan-y; }
+    .net .dv { touch-action: none; }
+  }
 </style>
