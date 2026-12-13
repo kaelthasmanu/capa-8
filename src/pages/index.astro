@@ -150,5 +150,12 @@ const figB = RC.items.find((c) => c.id === 'dispositivos') ?? RC.items[1];
   .final { margin-top: 80px; padding: 32px; text-align: center; }
   .final p { max-width: 40em; margin: 0 auto; font-size: 18px; color: var(--ink-2); }
   .final .cta { justify-content: center; }
+  @media (max-width: 960px) {
+    .hero, .peek { grid-template-columns: 1fr; }
+    .peek.rev .txt { order: 0; }
+    .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lg { grid-template-columns: 1fr; }
+    .art { max-width: 460px; }
+  }
   @media (prefers-reduced-motion: reduce) { .pkt { display: none; } }
 </style>
