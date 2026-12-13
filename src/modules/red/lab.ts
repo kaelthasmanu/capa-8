@@ -68,6 +68,21 @@ export const LESSONS: Lesson[] = [
     ],
     outro: 'Has diagnosticado tu primera avería de red: de abajo arriba, empezando por el cable.',
   },
+  {
+    id: 'r4', title: 'Dos switches, una red', th: 'two', setup: () => buildings(false),
+    intro: `<p>Un switch tiene un número limitado de puertos, y a veces los equipos están en dos salas o dos edificios. La solución es <b>unir switches entre sí</b>.</p><p>Aquí hay dos switches, cada uno con dos PC, pero sin cable entre ellos: son dos redes separadas.</p>`,
+    points: [['two', 'Un cable entre dos switches los convierte en <b>una sola red</b>.'], ['bcast', 'Un <b>broadcast</b> («para todos») llega a todos los equipos de la red.'], ['loop', 'Ojo: dos cables entre los mismos switches forman un <b>bucle</b>.']],
+    steps: [
+      { t: 'Envía de <b>PC-1</b> a <b>PC-4</b>: no llega, porque no hay camino.', ok: () => sent('PC-1', 'PC-4', (h) => !h.got.includes('PC-4')) || linked('Switch-A', 'Switch-B'), focus: '#ssend' },
+      { t: 'Une <b>Switch-A</b> y <b>Switch-B</b> con un cable.', ok: () => linked('Switch-A', 'Switch-B'), focus: '[data-dev="Switch-A"],[data-dev="Switch-B"]' },
+      { t: 'Vuelve a enviar de <b>PC-1</b> a <b>PC-4</b>.', ok: () => everDelivered('PC-1', 'PC-4'), focus: '#ssend' },
+      { t: 'Envía un <b>broadcast</b> desde <b>PC-2</b> (en «Para», elige «Todos»). Llega a los tres equipos.', ok: () => sent('PC-2', '*', (h) => h.got.length >= 3), focus: '#sdst' },
+    ],
+    quiz: [
+      { q: 'Si pones un segundo cable entre Switch-A y Switch-B, ¿qué pasa?', opts: ['Va el doble de rápido', 'Se forma un bucle y los broadcast dan vueltas sin fin', 'Nada, el switch elige uno'], a: 1, why: 'Sin un protocolo como Spanning Tree (STP), dos caminos entre los mismos switches forman un bucle y los broadcast se multiplican hasta tumbar la red.' },
+    ],
+    outro: 'Así crecen las redes: switches unidos entre sí, en salas y edificios. Pasa a los retos para practicar sin guía.',
+  },
 ];
 
 export const CHALLENGES: Challenge[] = [
