@@ -28,3 +28,7 @@ pnpm preview
 4. Pon `ready: true` en `curriculum.ts`.
 
 Una lección o un reto puede abrir otra vista del laboratorio con `view: '<id>'`. Las condiciones de los pasos deben apoyarse en eventos ya ocurridos (`nev`, `lab.note`) y no en el estado de la interfaz en ese instante.
+
+## Estilo
+
+Se revisa con [Hallmark](https://www.usehallmark.com/) (`npx skills add nutlope/hallmark -g --agent claude-code`, luego `node <skill>/scripts/sloplint.mjs src --genre editorial`). Colores y medidas solo como tokens en `:root` de `src/styles/global.css`.
