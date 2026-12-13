@@ -2,6 +2,7 @@
 import type { ConceptSet, QuizQ } from './types';
 import { CONCEPTS as redC } from './red/concepts';
 import { QUIZ as redQ } from './red/quiz';
+import { LESSONS as redL, CHALLENGES as redCh } from './red/lab';
 
 export interface ModuleContent {
   concepts: ConceptSet;
@@ -12,7 +13,7 @@ export interface ModuleContent {
 const pick = (a: { id: string; title: string; lvl?: string }[]) => a.map(({ id, title, lvl }) => ({ id, title, lvl: lvl || '' }));
 
 export const CONTENT: Record<string, ModuleContent> = {
-  'que-es-una-red': { concepts: redC, quiz: redQ, lessons: [], challenges: [] },
+  'que-es-una-red': { concepts: redC, quiz: redQ, lessons: pick(redL), challenges: pick(redCh) },
 };
 
 export const totalsOf = (id: string) => {
