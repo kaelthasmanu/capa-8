@@ -23,4 +23,8 @@ const { m, mode } = Astro.props;
   nav { display: flex; gap: 2px; background: var(--paper-2); border-radius: 999px; padding: 4px; overflow-x: auto; }
   nav a { font-family: var(--fd); font-weight: 700; font-size: 14.5px; text-decoration: none; color: var(--ink-2); padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
   nav a.on { background: var(--ink); color: var(--paper); }
+  @media (max-width: 40rem) {
+    nav { width: 100%; justify-content: space-between; }
+    nav a { padding: 4px 8px; font-size: 14px; }
+  }
 </style>
