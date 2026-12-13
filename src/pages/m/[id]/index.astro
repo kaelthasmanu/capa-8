@@ -125,4 +125,17 @@ const prev = MODULES[i - 1],
   .pn small { font-size: 13px; color: var(--mute); }
   .pn b { font-family: var(--fd); font-size: 17px; }
   .pn .mut { font-size: 13px; }
+  @media (max-width: 60rem) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .grid > aside { order: -1; }
+    .cont { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .ls summary::after { content: '+'; font-family: var(--fm); font-size: 18px; color: var(--ink-2); }
+    .ls[open] summary::after { content: '−'; }
+  }
+  @media (max-width: 40rem) {
+    .pn { grid-template-columns: minmax(0, 1fr); }
+    .pn a.nx { order: -1; text-align: left; }
+    .goals { padding: 20px 20px; }
+  }
+  @media (max-width: 560px) { .hd { grid-template-columns: 1fr; } }
 </style>
