@@ -53,6 +53,21 @@ export const LESSONS: Lesson[] = [
     ],
     outro: 'Con un switch puedes conectar todos los equipos que quieras (mientras tenga puertos). ¿Y si un cable se rompe?',
   },
+  {
+    id: 'r3', title: 'Cuando un cable falla', th: 'broken', setup: () => office([['Switch-1', 'PC-C']]),
+    intro: `<p>Los cables se doblan, se pisan, los roe un ratón o se aflojan en el conector. Cuando pasa, <b>el cable no avisa</b>: simplemente los datos dejan de llegar.</p><p>En esta oficina hay un cable estropeado. Vamos a encontrarlo como se hace en la vida real: enviando tráfico y viendo dónde se pierde.</p>`,
+    points: [['warn', 'Si solo falla un equipo, mira primero lo que es solo suyo: su cable y su puerto.'], ['check', 'El laboratorio marca en rojo el cable cuando una trama se pierde en él.'], ['cable', 'Arreglo: cambiar el cable por uno nuevo.']],
+    steps: [
+      { t: 'Envía de <b>PC-A</b> a <b>PC-C</b>. Algo falla…', ok: () => sent('PC-A', 'PC-C', (h) => h.broken) || nev.has('repair'), focus: '#ssend' },
+      { t: 'El cable roto aparece en rojo. Con <b>Mover y ver</b>, púlsalo para abrir su ficha.', ok: () => nev.has('repair') || (NL.sel?.k === 'link' && !!NL.S.links.find((l) => l.id === NL.sel!.id)?.broken), focus: '.lnk.bad' },
+      { t: 'En la ficha del cable, pulsa <b>Cambiar el cable</b>.', ok: () => NL.S.links.every((l) => !l.broken), focus: '[data-repair]' },
+      { t: 'Vuelve a enviar de <b>PC-A</b> a <b>PC-C</b>.', ok: () => everDelivered('PC-A', 'PC-C'), focus: '#ssend' },
+    ],
+    quiz: [
+      { q: 'Un PC no llega a nadie, pero los demás sí se ven. ¿Qué revisas primero?', opts: ['Su cable y la luz de su puerto en el switch', 'El router de Internet', 'La configuración de todos los PC'], a: 0, why: 'Si solo falla un equipo, el problema suele estar en lo que es solo suyo: su cable, su puerto o su tarjeta.' },
+    ],
+    outro: 'Has diagnosticado tu primera avería de red: de abajo arriba, empezando por el cable.',
+  },
 ];
 
 export const CHALLENGES: Challenge[] = [
