@@ -1,0 +1,18 @@
+---
+import LabLayout from '../../../layouts/LabLayout.astro';
+import RedLab from '../../../modules/red/Lab.svelte';
+import Gate from '../../../components/Gate.svelte';
+import { MODULES, type ModuleMeta } from '../../../data/curriculum';
+
+export function getStaticPaths() {
+  const modes = ['aprender', 'retos', 'libre'] as const;
+  return MODULES.filter((m) => m.ready).flatMap((m) => modes.map((mode) => ({ params: { id: m.id, mode }, props: { m, mode } })));
+}
+const { m, mode } = Astro.props as { m: ModuleMeta; mode: 'aprender' | 'retos' | 'libre' };
+const mod = { id: m.id, title: m.title, n: m.n, level: m.level };
+const names = { aprender: 'Aprender', retos: 'Retos', libre: 'Modo libre' };
+---
+<LabLayout title={`${names[mode]} · ${m.title}`}>
+  {m.id === 'que-es-una-red' && <RedLab client:only="svelte" {mod} {mode}><div class="lab-loading" slot="fallback">Cargando el laboratorio…</div></RedLab>}
+  <Gate client:load id={m.id} />
+</LabLayout>
