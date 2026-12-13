@@ -57,4 +57,15 @@ const nav = [
   .foot { margin-top: 80px; border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14px; }
   .foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
   nav a { white-space: nowrap; }
+  @media (max-width: 60rem) {
+    .top { position: relative; }
+    .row { height: auto; flex-wrap: wrap; gap: 8px 12px; padding: 8px 0; }
+    nav { order: 3; width: 100%; overflow-x: auto; margin-right: 0; scrollbar-width: none; }
+    nav a { flex: none; }
+  }
+  @media (max-width: 40rem) {
+    nav a { font-size: 14.5px; padding: 8px 8px; }
+    /* «Mi progreso» sigue a mano en el marcador de XP de la cabecera */
+    nav a[href='/perfil/'] { display: none; }
+  }
 </style>
