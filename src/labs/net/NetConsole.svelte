@@ -84,3 +84,36 @@
     {/if}
   </div>
 </div>
+
+<style>
+  .ctl { display: flex; flex-wrap: wrap; gap: 8px 8px; align-items: flex-end; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  label { display: grid; gap: 2px; font-size: 12px; font-family: var(--fb); color: var(--mute); }
+  select { font: inherit; font-family: var(--fb); text-transform: none; letter-spacing: 0; font-size: 15px; color: var(--ink); padding: 8px 8px; border-radius: 8px; border: 1.5px solid var(--field); background: var(--sheet); min-width: 110px; }
+  .send { border: none; background: var(--acc); color: var(--on-color); font-family: var(--fd); font-weight: 800; font-size: 16px; padding: 8px 16px; border-radius: 999px; cursor: pointer; box-shadow: 0 2px 0 var(--acc-d); }
+  .send:disabled { opacity: 0.55; cursor: not-allowed; background: var(--mute); box-shadow: none; }
+  .spd select { min-width: 0; }
+  .log { flex: 1; overflow: auto; padding: 12px 16px 16px; font-size: 15px; }
+  .empty { display: flex; gap: 12px; align-items: center; color: var(--mute); }
+  .empty svg { width: 40px; flex: none; fill: none; stroke: var(--line-2); stroke-width: 1.5; }
+  .empty p { margin: 0; }
+  .lh { font-size: 16px; margin-bottom: 8px; }
+  .frame { display: flex; gap: 4px; margin-top: 8px; font-family: var(--fm); font-size: 11.5px; }
+  .frame span { display: grid; padding: 4px 8px; border-radius: 6px; background: var(--acc-t); border: 1px solid var(--acc-line); }
+  .frame span.d { background: var(--sheet-2); border-color: var(--line); }
+  .frame small { font-size: 9.5px; color: var(--mute); }
+  h5 { font-family: var(--fb); font-size: 11px; color: var(--mute); margin: 16px 0 8px; }
+  .tl { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .tl li { display: flex; gap: 8px; align-items: flex-start; }
+  .tl li span { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: var(--paper-2); }
+  .tl li.l span { background: var(--acc-t); color: var(--acc-d); }
+  .tl li.o span { background: var(--ok-t); color: var(--ok); }
+  .tl li.f span { background: var(--warn-t); color: var(--warn-ink); }
+  .tl li.x span { background: var(--bad-t); color: var(--bad); }
+  .tl p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+  .outs { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .outs li { display: flex; justify-content: space-between; padding: 8px 8px; border-radius: 6px; border-left: 4px solid; font-size: 14.5px; }
+  .outs li.ok { background: var(--ok-t); border-color: var(--ok); }
+  .outs li.mix { background: var(--warn-t); border-color: var(--warn); }
+  .outs li.bad { background: var(--paper); border-color: var(--cable-2); color: var(--mute); }
+  .outs span { font-family: var(--fm); font-size: 12px; }
+</style>
