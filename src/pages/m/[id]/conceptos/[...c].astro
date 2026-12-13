@@ -129,4 +129,20 @@ const I = {
   .pn .nx { text-align: right; }
   .pn small { font-family: var(--fm); font-size: 13px; color: var(--mute); }
   .pn b { font-family: var(--fd); font-size: 16px; }
+  /* en pantallas estrechas se lee primero la ficha; el índice de fichas va después */
+  @media (max-width: 60rem) {
+    .cx { grid-template-columns: minmax(0, 1fr); }
+    .nav { order: 2; position: static; max-height: none; }
+    .nav :global(.cxl) { overflow: visible; }
+  }
+  @media (max-width: 40rem) {
+    .cxa { padding: 24px 16px 32px; }
+    .lead { font-size: 19px; }
+    .body { font-size: 17px; }
+    .dgf { margin-inline: -8px; padding: 12px 8px 8px; overflow-x: auto; overscroll-behavior-x: contain; }
+    .dgf :global(svg) { min-width: 540px; max-height: none; }
+    .dgf figcaption { position: sticky; left: 0; max-width: calc(100vw - 48px); }
+    .pn { grid-template-columns: minmax(0, 1fr); }
+    .pn .nx { text-align: left; order: -1; }
+  }
 </style>
