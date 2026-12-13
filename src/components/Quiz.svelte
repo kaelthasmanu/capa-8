@@ -8,13 +8,14 @@
   let {
     questions,
     onfinish,
+    ondisqualify,
     title = 'Test',
     pass = 0.7,
     shuffle = true,
     auto = false,
     secure = true,
     children,
-  }: { questions: Q[]; onfinish?: (score: number, right: boolean[]) => void; title?: string; pass?: number; shuffle?: boolean; auto?: boolean; secure?: boolean; children?: Snippet<[number]> } = $props();
+  }: { questions: Q[]; onfinish?: (score: number, right: boolean[]) => void; ondisqualify?: () => void; title?: string; pass?: number; shuffle?: boolean; auto?: boolean; secure?: boolean; children?: Snippet<[number]> } = $props();
 
   type St = { order: number[]; ans: (number | number[] | null)[]; done: boolean[] };
   let qs = $state<Q[]>([]);
@@ -42,28 +43,35 @@
     i = 0;
     finished = false;
     started = true;
-    active = true;
+    active = secure;
   }
-  async function hasMultipleScreens() {
+  type ScreenCheck = 'single' | 'multiple' | 'unknown';
+  async function checkScreens(): Promise<ScreenCheck> {
     const screenInfo = window.screen as Screen & { isExtended?: boolean };
-    if (screenInfo.isExtended === true) return true;
+    if (screenInfo.isExtended === true) return 'multiple';
 
-    const getScreenDetails = (navigator as Navigator & {
+    if (screenInfo.isExtended === false) return 'single';
+    const getScreenDetails = (window as Window & {
       getScreenDetails?: () => Promise<{ screens: unknown[] }>;
     }).getScreenDetails;
-    if (!getScreenDetails) return false;
+    if (!getScreenDetails) return 'unknown';
 
     try {
-      const details = await getScreenDetails.call(navigator);
-      return details.screens.length > 1;
+      const details = await getScreenDetails.call(window);
+      return details.screens.length > 1 ? 'multiple' : 'single';
     } catch {
-      return false;
+      return 'unknown';
     }
   }
   async function begin() {
     warning = '';
-    if (await hasMultipleScreens()) {
+    const screens = await checkScreens();
+    if (screens === 'multiple') {
       warning = 'Para hacer esta prueba debes desconectar los monitores adicionales y dejar uno solo conectado.';
+      return;
+    }
+    if (screens === 'unknown') {
+      warning = 'No se pudo verificar el número de monitores. Usa un navegador compatible y concede el permiso para consultar las pantallas.';
       return;
     }
 
@@ -76,11 +84,18 @@
     ready = true;
     start();
   }
+  function retry() {
+    disqualified = false;
+    started = false;
+    finished = false;
+    active = false;
+    ready = !secure;
+  }
   function onFullscreenChange() {
-    if (active && !document.fullscreenElement) {
+    if (secure && active && !document.fullscreenElement) {
       active = false;
       disqualified = true;
-      onfinish?.(0, []);
+      ondisqualify?.();
     }
   }
   onMount(() => {
@@ -126,6 +141,7 @@
   function next() {
     if (i < qs.length - 1) i++;
     else {
+      active = false;
       finished = true;
       onfinish?.(score, right);
     }
@@ -138,6 +154,7 @@
       <div>
         <h3>Prueba descalificada</h3>
         <p>Saliste del modo de pantalla completa antes de terminar. La nota registrada es 0 %.</p>
+        <button class="btn pri" onclick={retry}>Volver a intentar</button>
       </div>
     </div>
   {:else if secure && !ready}
@@ -202,7 +219,7 @@
         <h3>{pass === 0 ? 'Prueba terminada' : score >= pass ? '¡Aprobado!' : 'Aún no'}</h3>
         <p>{right.filter(Boolean).length} de {qs.length} correctas. {score >= pass || pass === 0 ? '' : `Necesitas un ${Math.round(pass * 100)} %. Repasa los conceptos y vuelve a intentarlo.`}</p>
         {@render children?.(score)}
-        <button class="btn" onclick={start}>Repetir</button>
+        <button class="btn" onclick={secure ? retry : start}>Repetir</button>
       </div>
     </div>
     <h4 class="rv">Repaso</h4>
