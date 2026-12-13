@@ -170,4 +170,8 @@
   .data { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .warn { color: var(--bad); font-weight: 700; }
   .msg { font-family: var(--fm); font-size: 13px; color: var(--ok-ink); }
+  @media (max-width: 900px) {
+    .top, .ex { grid-template-columns: 1fr; }
+    .ladder { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
 </style>
