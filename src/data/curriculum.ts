@@ -60,7 +60,7 @@ const M = (m: Omit<ModuleMeta, 'ready'> & { ready?: boolean }): ModuleMeta => ({
 
 export const MODULES: ModuleMeta[] = [
   // ---------------- Básico ----------------
-  M({ id: 'que-es-una-red', n: 1, title: '¿Qué es una red?', level: 'basico', block: 'fundamentos', layer: 1, min: 45,
+  M({ id: 'que-es-una-red', n: 1, title: '¿Qué es una red?', level: 'basico', block: 'fundamentos', layer: 1, min: 45, ready: true,
     summary: 'Equipos, cables y un switch: lo mínimo para que dos ordenadores se hablen.',
     goals: ['Distinguir nodo, enlace y medio', 'Conectar equipos con un switch', 'Reconocer topologías y tipos de red (LAN, WAN, Internet)', 'Detectar un cable roto'],
     prereqs: [], tags: ['topologia', 'lan', 'wan', 'internet', 'cable', 'nodo'] }),
