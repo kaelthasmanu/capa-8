@@ -101,3 +101,26 @@
 {:else}
   <p class="mut">Pulsa un equipo o un cable del laboratorio para ver sus datos aquí.</p>
 {/if}
+
+<style>
+  .kick { font-family: var(--fb); font-size: 11.5px; color: var(--mute); }
+  .ttl { font-size: 24px; margin: 4px 0 8px; }
+  .kv { display: grid; grid-template-columns: 90px 1fr; gap: 8px 8px; margin: 0 0 12px; font-size: 15px; }
+  .kv dt { color: var(--mute); }
+  .kv dd { margin: 0; }
+  .note { font-size: 14.5px; color: var(--ink-2); background: var(--sheet-2); border-left: 3px solid var(--l2); padding: 8px 12px; border-radius: 0 8px 8px 0; }
+  .sh { display: flex; justify-content: space-between; align-items: baseline; font-size: 17px; margin: 16px 0 8px; padding-bottom: 4px; border-bottom: 1.5px dashed var(--line-2); }
+  .sh span { font-family: var(--fm); font-size: 13px; color: var(--mute); }
+  .cl { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 15px; }
+  .cl li { display: flex; justify-content: space-between; gap: 8px; padding: 8px 8px; background: var(--sheet-2); border-radius: 6px; }
+  .cl li.bad { background: var(--bad-t); }
+  .lk { border: none; background: none; color: var(--acc); cursor: pointer; text-decoration: underline; font-size: 14px; }
+  .t { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 8px; }
+  .t th { text-align: left; font-family: var(--fm); font-size: 11px; color: var(--mute); font-weight: 600; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+  .t td { padding: 4px 8px; border-bottom: 1px solid var(--paper-2); }
+  .t code { font-size: 11.5px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .fld { display: grid; gap: 4px; font-size: 14px; color: var(--mute); margin-bottom: 8px; }
+  .fld input { font: inherit; font-size: 15px; padding: 8px 8px; border-radius: 8px; border: 1.5px solid var(--field); background: var(--sheet); color: var(--ink); }
+  .danger { color: var(--bad); }
+</style>
