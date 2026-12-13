@@ -195,7 +195,6 @@
   .review li { padding: 8px 12px; border-radius: 8px; background: var(--bad-t); font-size: 15px; }
   .review li.ok { background: var(--ok-t); }
   .review small { display: block; color: var(--ink-2); font-size: 14px; margin-top: 2px; }
-  .warning { padding: 14px 16px; border-radius: 10px; background: var(--bad-t); border: 1.5px solid var(--bad-line); }
   @media (max-width: 40rem) {
     .res { flex-direction: column; align-items: stretch; gap: 16px; padding: 16px; }
     .big { text-align: center; }
