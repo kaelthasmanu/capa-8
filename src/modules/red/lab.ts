@@ -1,6 +1,6 @@
 // Módulo 1 · ¿Qué es una red? — lecciones, retos y escenarios del laboratorio.
 import type { Lesson, Challenge, Preset } from '../types';
-import { NL, scene, linked, everDelivered, lastSend } from '../../labs/net/store.svelte';
+import { NL, nev, scene, linked, everDelivered, lastSend } from '../../labs/net/store.svelte';
 
 const sent = (a: string, b: string, f: (h: NonNullable<ReturnType<typeof lastSend>>) => boolean) =>
   NL.hist.some((h) => h.src === a && h.to === b && f(h));
@@ -35,6 +35,23 @@ export const LESSONS: Lesson[] = [
       { q: '¿Qué es lo mínimo para tener una red?', opts: ['Dos equipos y un medio que los una', 'Un router con acceso a Internet', 'Un servidor y varios usuarios'], a: 0, why: 'Con dos equipos que intercambian datos por un medio (un cable o la radio del Wi-Fi) ya hay una red.' },
     ],
     outro: 'Ya tienes una red de dos equipos. ¿Qué pasa cuando llega un tercero?',
+  },
+  {
+    id: 'r2', title: 'Llega un tercero: el switch', th: 'star', setup: three,
+    intro: `<p>PC-C quiere unirse, pero cada PC tiene <b>un solo puerto</b>, y PC-A y PC-B ya lo están usando.</p><p>Para eso existe el <b>switch</b>: un aparato con muchos puertos. Cada equipo lleva su cable al switch, y el switch se encarga de pasar los datos de uno a otro. A esta forma se le llama <b>topología en estrella</b>.</p>`,
+    points: [['switch', 'El <b>switch</b> tiene muchos puertos (8 en este laboratorio).'], ['star', 'Cada equipo va al switch: <b>estrella</b>.'], ['warn', 'Si intentas unir un PC que ya tiene cable, el laboratorio te avisa.']],
+    steps: [
+      { t: 'Con la herramienta <b>Cable</b>, intenta unir <b>PC-C</b> con <b>PC-A</b>. Lee el aviso.', ok: () => nev.has('cable-fail') || linked('PC-A', 'Switch-1'), focus: '[data-tool="cable"]' },
+      { t: 'Quita el cable entre PC-A y PC-B: herramienta <b>Quitar</b> y pulsa ese cable.', ok: () => !linked('PC-A', 'PC-B'), focus: '[data-tool="del"]' },
+      { t: 'Con <b>Cable</b>, conecta <b>PC-A</b>, <b>PC-B</b> y <b>PC-C</b> al <b>Switch-1</b>.', ok: () => linked('PC-A', 'Switch-1') && linked('PC-B', 'Switch-1') && linked('PC-C', 'Switch-1'), focus: '[data-dev="Switch-1"]' },
+      { t: 'Envía de <b>PC-A</b> a <b>PC-C</b>.', ok: () => everDelivered('PC-A', 'PC-C'), focus: '#ssend' },
+      { t: 'Envía de <b>PC-C</b> a <b>PC-B</b>. Todos se ven a través del switch.', ok: () => everDelivered('PC-C', 'PC-B'), focus: '#ssrc' },
+    ],
+    quiz: [
+      { q: '¿Por qué no podemos unir tres PC solo con cables entre ellos?', opts: ['Porque cada PC tiene una sola tarjeta de red', 'Porque los cables son demasiado cortos', 'Porque tres equipos no pueden formar una red'], a: 0, why: 'Cada PC tiene un puerto. Para unir más de dos equipos hace falta un aparato con varios puertos: el switch.' },
+      { q: '¿Cómo se llama la forma de red en la que todos los cables van a un aparato central?', opts: ['Bus', 'Estrella', 'Anillo'], a: 1, why: 'En estrella cada equipo tiene su cable hasta el centro. Es la topología de casi todas las redes de hoy.' },
+    ],
+    outro: 'Con un switch puedes conectar todos los equipos que quieras (mientras tenga puertos). ¿Y si un cable se rompe?',
   },
 ];
 
