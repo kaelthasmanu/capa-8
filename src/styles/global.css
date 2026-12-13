@@ -205,6 +205,11 @@ button { font: inherit; color: inherit; }
 .prose b, .prose strong { color: var(--ink); }
 .prose ul, .prose ol { padding-left: 1.3em; margin: 0 0 1em; }
 .prose li { margin: 0.25em 0; }
+.prose table { border-collapse: collapse; margin: 0 0 1em; font-size: 0.92em; }
+.prose th, .prose td { text-align: left; padding: 4px 16px 4px 0; border-bottom: 1px solid var(--line); }
+.prose th { color: var(--mute); font-weight: 400; }
+.prose td:not(:last-child) { font-family: var(--fm); }
+
 /* diagramas */
 svg.dg { width: 100%; height: auto; display: block; }
 
