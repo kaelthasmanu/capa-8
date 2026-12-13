@@ -8,8 +8,8 @@ import Base from '../layouts/Base.astro';
       <p class="kicker">ERROR 404 · PAQUETE PERDIDO</p>
       <h1>Esta ruta todavía no está en la tabla de enrutamiento.</h1>
       <p class="lead">
-        El destino que buscas aún no responde. Puede que esta feature esté en desarrollo:
-        la implementaremos pronto.
+        No encontramos la página que buscas. Revisa la dirección o vuelve al inicio para
+        continuar explorando el curso.
       </p>
       <div class="cta">
         <a class="btn pri" href="/">Volver al inicio</a>
@@ -32,7 +32,7 @@ import Base from '../layouts/Base.astro';
           <path d="M-12 -7L0 2 12 -7" />
         </g>
         <text x="92" y="309" text-anchor="middle">origen</text>
-        <text x="238" y="64" text-anchor="middle">próximamente</text>
+        <text class="label-soon" x="238" y="64" text-anchor="middle">próximamente</text>
         <text x="428" y="309" text-anchor="middle">destino</text>
       </svg>
     </figure>
@@ -59,7 +59,7 @@ import Base from '../layouts/Base.astro';
   .packet { fill: var(--l8); stroke: var(--sheet); stroke-width: 2; filter: drop-shadow(0 3px 3px var(--shade)); }
   .packet path { fill: none; stroke: var(--sheet); stroke-width: 1.5; }
   text { font-family: var(--fm); font-size: 13px; fill: var(--ink-2); }
-  text:nth-of-type(2) { font-family: var(--fh); font-size: 24px; fill: var(--l8); }
+  .label-soon { font-family: var(--fh); font-size: 24px; fill: var(--l8); }
   .packet { animation: travel 4s ease-in-out infinite; }
   @keyframes travel {
     0% { transform: translate(92px, 246px); }
