@@ -94,6 +94,18 @@ export const CHALLENGES: Challenge[] = [
     setup: () => scene([['pc', 'PC-1', 180, 130], ['pc', 'PC-2', 820, 130], ['pc', 'PC-3', 180, 460], ['pc', 'PC-4', 820, 460], ['switch', 'Switch-1', 500, 300]]),
     checks: [['Los cuatro PC se ven entre sí', () => allConnected(NL.S)], ['Usaste exactamente 4 cables', () => nLinks() === 4], ['Has hecho al menos un envío de prueba', () => sentAny()]],
   },
+  {
+    id: 'rc2', lvl: 'BÁSICO', title: 'El cable roto', th: 'broken',
+    brief: '<p>Alguien de la oficina dice que «no tiene red», pero no sabes quién. Hay <b>un cable estropeado</b> en algún sitio.</p><ul><li>Encuéntralo enviando tráfico.</li><li>Cámbialo por uno nuevo.</li><li><b>No añadas cables</b>: la red debe seguir teniendo los mismos.</li></ul>',
+    hints: ['Envía un broadcast desde cualquier PC: el cable roto se marcará en rojo.', 'Pulsa el cable rojo (con Mover y ver) y elige «Cambiar el cable».'],
+    setup: () =>
+      scene(
+        [['switch', 'Switch-1', 330, 300], ['switch', 'Switch-2', 680, 300], ['pc', 'PC-A', 150, 130], ['pc', 'PC-B', 150, 470], ['pc', 'PC-C', 520, 110], ['pc', 'PC-D', 860, 130], ['pc', 'PC-E', 860, 470]],
+        [['PC-A', 'Switch-1'], ['PC-B', 'Switch-1'], ['PC-C', 'Switch-1'], ['Switch-1', 'Switch-2'], ['PC-D', 'Switch-2'], ['PC-E', 'Switch-2']],
+        [['PC-E', 'Switch-2']],
+      ),
+    checks: [['Todos los equipos se ven entre sí', () => allConnected(NL.S)], ['No queda ningún cable roto', () => NL.S.links.every((l) => !l.broken)], ['Sigue habiendo 6 cables', () => nLinks() === 6]],
+  },
 ];
 
 export const PRESETS: Preset[] = [
