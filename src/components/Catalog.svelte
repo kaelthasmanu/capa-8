@@ -121,4 +121,9 @@
   .rec { box-shadow: 0 0 0 3px var(--l2), var(--shadow); }
   .nx { position: absolute; right: 12px; bottom: -16px; background: var(--paper); padding: 0 8px; font-size: 22px; transform: rotate(-3deg); color: var(--note-ink); }
   .none { font-size: 17px; }
+  @media (max-width: 760px) {
+    .filters { top: 0; position: static; }
+    .lvl header { grid-template-columns: auto 1fr; }
+    .lp { grid-column: 1 / -1; justify-items: start; }
+  }
 </style>
